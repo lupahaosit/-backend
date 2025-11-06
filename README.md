@@ -1,2 +1,5 @@
-# -backend
-backend часть приложения для ПИ
+# Bookmaster Backend
+
+ПИ-22.01
+
+Backend-часть приложения Bookmaster
