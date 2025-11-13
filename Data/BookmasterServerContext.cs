@@ -1,5 +1,5 @@
-﻿using BookmasterServer.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using BookmasterServer.Models;
 
 namespace BookmasterServer.Data
 {
@@ -23,7 +23,6 @@ namespace BookmasterServer.Data
         }
 
         public DbSet<Author> Authors { get; set; }
-
         public DbSet<Book> Books { get; set; }
 
         public DbSet<BookAuthor> BookAuthors { get; set; }
@@ -31,7 +30,6 @@ namespace BookmasterServer.Data
         public DbSet<BookCover> BookCovers { get; set; }
 
         public DbSet<BookSubject> BookSubjects { get; set; }
-
         public DbSet<Customer> Customers { get; set; }
 
         public DbSet<Issue> Issues { get; set; }

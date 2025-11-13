@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using BookmasterServer.Data;
 using BookmasterServer.Models;
+using BookmasterServer.Data;
 
 namespace BookmasterServer.Controllers
 {
@@ -79,6 +74,7 @@ namespace BookmasterServer.Controllers
         public async Task<ActionResult<Book>> PostBook(Book book)
         {
             _context.Books.Add(book);
+            
             try
             {
                 await _context.SaveChangesAsync();
