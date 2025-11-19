@@ -1,21 +1,15 @@
-﻿namespace BookmasterServer.Controllers.Request
-{
-    public class SearchBookRequest
-    {
-        public string title;
-        public string authors;
-        public string subjects;
-        public int page;
-        public int pageSize;
+﻿using BookmasterServer.Models;
+using System.Drawing.Printing;
 
-        public SearchBookRequest(string title, string authors, string subjects, int page, int pageSize)
-        {
-            this.title = title;
-            this.authors = authors;
-            this.subjects = subjects;
-            this.page = page;
-            this.pageSize = pageSize;
-        }
-        
+namespace BookmasterServer.Controllers.Request
+{
+
+    public class SearchBookRequest(string title, string author, string subject, int pageSize, int page)
+    {
+        public string title = title.Trim();
+        public string author = author.Trim();
+        public string subject = subject.Trim();
+        public int pageSize = pageSize;
+        public int page = page;
     }
 }

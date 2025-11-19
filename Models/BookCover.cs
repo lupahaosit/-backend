@@ -11,9 +11,9 @@ public class BookCover
     [Key]
     public long Id { get; set; }
 
-    [Column("CoverFile")]
+    [Column("FileName")]
     [Required]
-    public int CoverFile { get; set; }
+    public string FileName { get; set; }
 
     [Column("BookKey")]
     [Required]
@@ -21,4 +21,6 @@ public class BookCover
 
     [ForeignKey("BookKey")]
     public Book Book { get; set; }
+
+    public string GetFilePath => String.Format("/media/books/{0}/{1}", BookKey, FileName);
 }

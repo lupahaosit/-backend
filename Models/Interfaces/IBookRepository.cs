@@ -2,8 +2,10 @@
 {
     public interface IBookRepository
     {
-        public Task<List<Book>> GetBookByFilter(BookFilter bookFilter, int page, int pageSize);
+        public Task<IQueryable<Book>> GetBooksByFilter(BookFilter bookFilter, int page, int pageSize);
 
-        public Task<int> GetCountBooks();
+        public Task<Book?> GetBookByKey(string bookKey);
+
+        public Task<IQueryable<BookCover>> GetCoversByBookKey(string bookKey);
     }
 }

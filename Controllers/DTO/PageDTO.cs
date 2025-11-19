@@ -1,21 +1,15 @@
 ﻿using BookmasterServer.Models;
 
+
 namespace BookmasterServer.Controllers.DTO
 {
     [Serializable]
-    public class PageDTO
+    public class PageDTO(int page, int totalPages, int pageSize, int totalBooks, List<Book> books)
     {
-        public List<Book> books;
-        public int page;
-        public int pageSize;
-        public int countBooks;
-
-        public PageDTO(List<Book> books, int page, int pageSize, int countBooks)
-        {
-            this.books = books;
-            this.page = page;
-            this.pageSize = pageSize;
-            this.countBooks = countBooks;
-        }
+        public int page = page;
+        public int totalPages = totalPages;
+        public int pageSize = pageSize;
+        public int totalBooks = totalBooks;
+        public List<Book> books = books;
     }
 }

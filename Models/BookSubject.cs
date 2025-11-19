@@ -16,10 +16,5 @@ public class BookSubject
     [MaxLength(400)]
     public string Subject { get; set; }
 
-    [Column("BookKey")]
-    [Required]
-    public string BookKey { get; set; }
-
-    [ForeignKey("BookKey")]
-    public Book Book { get; set; }
+    public List<Book> Books { get; set; } = new();
 }

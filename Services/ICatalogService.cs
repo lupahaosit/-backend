@@ -1,14 +1,15 @@
-﻿using BookmasterServer.Controllers.Request;
-using BookmasterServer.Controllers.DTO;
+﻿using BookmasterServer.Controllers.DTO;
+using BookmasterServer.Controllers.Request;
+using BookmasterServer.Models;
 
 namespace BookmasterServer.Services
 {
-    //с точки зрения архитектуры это не совсем правильная
-    //реализация здесь всесто PageDTO и searchBookRequest Должны быть другие объекты
-    //но из-за простоты решения и нехватки времени для реализации маппера
-    //покачто будет такое решение.
     public interface ICatalogService
     {
-        Task<PageDTO> SearchBooks(SearchBookRequest searchBookRequest);
+        public Task<PageDTO> SearchBooks(SearchBookRequest searchBookRequest);
+
+        public Task<Book?> GetBookByKey(string bookKey);
+
+        public Task<IQueryable<string>> GetCoversByBookKey(string bookKey); 
     }
 }
