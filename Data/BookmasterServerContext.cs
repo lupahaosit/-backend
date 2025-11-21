@@ -1,6 +1,5 @@
-﻿using BookmasterServer.Models;
+﻿using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace BookmasterServer.Data
 {
@@ -27,8 +26,8 @@ namespace BookmasterServer.Data
             //    );
         }
 
-        public DbSet<Author> Authors { get; set; } = null!;
-        public DbSet<Book> Books { get; set; } = null!;
+        public DbSet<Author> Authors { get; set; }
+        public DbSet<Book> Books { get; set; }
 
         public DbSet<BookCover> BookCovers { get; set; }
 

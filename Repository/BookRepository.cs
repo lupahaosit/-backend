@@ -1,56 +1,58 @@
 ﻿using BookmasterServer.Data;
-using BookmasterServer.Models;
-using BookmasterServer.Models.Interfaces;
+using BookmasterServer.Model;
+using BookmasterServer.Model.Interface;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Internal;
-using System.Linq;
 
 
 namespace BookmasterServer.Repository
 {
-    public class BookRepository : IBookRepository
+    public class BookRepository(BookmasterServerContext bookmasterServerContext) : IBookRepository
     {
-        private BookmasterServerContext _bookmasterServerContext;
-
-        public BookRepository(BookmasterServerContext bookmasterServerContext)
-        {
-            _bookmasterServerContext = bookmasterServerContext;
-        }
+        private readonly BookmasterServerContext _bookmasterServerContext = bookmasterServerContext;
 
         public async Task<IQueryable<Book>> GetBooksByFilter(BookFilter bookFilter, int pageSize, int page)
         {
-            IQueryable<Book> books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
+            var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable().AsNoTracking();
 
-            var result = books;
+            if (!string.IsNullOrWhiteSpace(bookFilter.title))
+                books = books.Where(book => book.Title.Contains(bookFilter.title));
 
-            if (!string.IsNullOrEmpty(bookFilter.title))
-                result = result.Where(book => book.Title.Contains(bookFilter.title));
+            if (!string.IsNullOrWhiteSpace(bookFilter.author))
+                books = books.Where(book => book.Authors.Any(author => author.Name.Contains(bookFilter.author)));
 
-            if (!string.IsNullOrEmpty(bookFilter.author))
-                result = result.Where(book => book.Authors.Any(author => author.Name.Contains(bookFilter.author)));
+            if (!string.IsNullOrWhiteSpace(bookFilter.subject))
+                books = books.Where(book => book.BookSubjects.Any(subject => subject.Subject.Contains(bookFilter.subject)));
 
-            if (!string.IsNullOrEmpty(bookFilter.subject))
-                result = result.Where(book => book.BookSubjects.Any(subject => subject.Subject.Contains(bookFilter.subject)));
+            books = books.OrderBy(book => book.Title);
 
-            return result;
+            return books;
         }
 
-        public async Task<Book?> GetBookByKey(string bookKey)
+        public async Task<Book?> GetBookById(string id)
         {
-            IQueryable<Book> books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
+            var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable().AsNoTracking();
 
-            var result = await books.FirstOrDefaultAsync(book => book.Key == bookKey);
+            var book = await books.FirstOrDefaultAsync(book => book.Id == id);
 
-            return result;
+            return book;
         }
 
-        public async Task<IQueryable<BookCover>> GetCoversByBookKey(string bookKey)
+        public async Task<IQueryable<BookCover>> GetCoversByBookId(string id)
         {
-            IQueryable<BookCover> bookCovers = _bookmasterServerContext.BookCovers;
+            var bookCovers = _bookmasterServerContext.BookCovers.AsQueryable().AsNoTracking();
 
-            var result = bookCovers.Where(bookCover => bookCover.BookKey == bookKey);
+            bookCovers = bookCovers.Where(bookCover => bookCover.Id == id);
 
-            return result;
+            return bookCovers;
+        }
+
+        public async Task<IQueryable<Author>> GetAuthorsByBookId(string id)
+        {
+            var authors = _bookmasterServerContext.Authors.AsQueryable().AsNoTracking();
+
+            authors = authors.Where(author => author.Books.Any(book => book.Id == id));
+
+            return authors;
         }
     }
 }

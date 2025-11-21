@@ -24,40 +24,40 @@ namespace BookmasterServer.Migrations
 
             modelBuilder.Entity("AuthorBook", b =>
                 {
-                    b.Property<string>("AuthorsKey")
+                    b.Property<string>("AuthorsId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("BooksKey")
+                    b.Property<string>("BooksId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("AuthorsKey", "BooksKey");
+                    b.HasKey("AuthorsId", "BooksId");
 
-                    b.HasIndex("BooksKey");
+                    b.HasIndex("BooksId");
 
                     b.ToTable("AuthorBook");
                 });
 
             modelBuilder.Entity("BookBookSubject", b =>
                 {
-                    b.Property<long>("BookSubjectsId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("BooksKey")
+                    b.Property<string>("BookSubjectsId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("BookSubjectsId", "BooksKey");
+                    b.Property<string>("BooksId")
+                        .HasColumnType("nvarchar(450)");
 
-                    b.HasIndex("BooksKey");
+                    b.HasKey("BookSubjectsId", "BooksId");
+
+                    b.HasIndex("BooksId");
 
                     b.ToTable("BookBookSubject");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.Author", b =>
+            modelBuilder.Entity("BookmasterServer.Model.Author", b =>
                 {
-                    b.Property<string>("Key")
+                    b.Property<string>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(450)")
-                        .HasColumnName("Key");
+                        .HasColumnName("Id");
 
                     b.Property<string>("Bio")
                         .HasColumnType("nvarchar(max)")
@@ -84,19 +84,20 @@ namespace BookmasterServer.Migrations
                         .HasColumnType("nvarchar(255)")
                         .HasColumnName("Wikipedia");
 
-                    b.HasKey("Key");
+                    b.HasKey("Id");
 
                     b.ToTable("Author");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.Book", b =>
+            modelBuilder.Entity("BookmasterServer.Model.Book", b =>
                 {
-                    b.Property<string>("Key")
+                    b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)")
-                        .HasColumnName("Key");
+                        .HasColumnName("Id");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
                         .HasColumnName("Description");
 
                     b.Property<string>("FirstPublishDate")
@@ -115,24 +116,21 @@ namespace BookmasterServer.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("Title");
 
-                    b.HasKey("Key");
+                    b.HasKey("Id");
 
                     b.ToTable("Book");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.BookCover", b =>
+            modelBuilder.Entity("BookmasterServer.Model.BookCover", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)")
                         .HasColumnName("Id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("BookKey")
+                    b.Property<string>("BookId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)")
-                        .HasColumnName("BookKey");
+                        .HasColumnName("BookId");
 
                     b.Property<string>("FileName")
                         .IsRequired()
@@ -141,19 +139,16 @@ namespace BookmasterServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BookKey");
+                    b.HasIndex("BookId");
 
                     b.ToTable("BookCover");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.BookSubject", b =>
+            modelBuilder.Entity("BookmasterServer.Model.BookSubject", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)")
                         .HasColumnName("Id");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Subject")
                         .IsRequired()
@@ -166,11 +161,11 @@ namespace BookmasterServer.Migrations
                     b.ToTable("BookSubject");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.Customer", b =>
+            modelBuilder.Entity("BookmasterServer.Model.Customer", b =>
                 {
-                    b.Property<string>("CustomerId")
+                    b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)")
-                        .HasColumnName("CustomerId");
+                        .HasColumnName("Id");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -206,24 +201,21 @@ namespace BookmasterServer.Migrations
                         .HasColumnType("nvarchar(20)")
                         .HasColumnName("Zip");
 
-                    b.HasKey("CustomerId");
+                    b.HasKey("Id");
 
                     b.ToTable("Customer");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.Issue", b =>
+            modelBuilder.Entity("BookmasterServer.Model.Issue", b =>
                 {
-                    b.Property<long>("IssueId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("IssueId");
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)")
+                        .HasColumnName("Id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("IssueId"));
-
-                    b.Property<string>("BookKey")
+                    b.Property<string>("BookId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)")
-                        .HasColumnName("BookKey");
+                        .HasColumnName("BookId");
 
                     b.Property<string>("CustomerId")
                         .IsRequired()
@@ -238,7 +230,7 @@ namespace BookmasterServer.Migrations
                         .HasColumnType("int")
                         .HasColumnName("RenewCount");
 
-                    b.Property<DateTime>("ReturnDate")
+                    b.Property<DateTime?>("ReturnDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("ReturnDate");
 
@@ -246,9 +238,9 @@ namespace BookmasterServer.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("ReturnUntil");
 
-                    b.HasKey("IssueId");
+                    b.HasKey("Id");
 
-                    b.HasIndex("BookKey");
+                    b.HasIndex("BookId");
 
                     b.HasIndex("CustomerId");
 
@@ -257,54 +249,54 @@ namespace BookmasterServer.Migrations
 
             modelBuilder.Entity("AuthorBook", b =>
                 {
-                    b.HasOne("BookmasterServer.Models.Author", null)
+                    b.HasOne("BookmasterServer.Model.Author", null)
                         .WithMany()
-                        .HasForeignKey("AuthorsKey")
+                        .HasForeignKey("AuthorsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BookmasterServer.Models.Book", null)
+                    b.HasOne("BookmasterServer.Model.Book", null)
                         .WithMany()
-                        .HasForeignKey("BooksKey")
+                        .HasForeignKey("BooksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("BookBookSubject", b =>
                 {
-                    b.HasOne("BookmasterServer.Models.BookSubject", null)
+                    b.HasOne("BookmasterServer.Model.BookSubject", null)
                         .WithMany()
                         .HasForeignKey("BookSubjectsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BookmasterServer.Models.Book", null)
+                    b.HasOne("BookmasterServer.Model.Book", null)
                         .WithMany()
-                        .HasForeignKey("BooksKey")
+                        .HasForeignKey("BooksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.BookCover", b =>
+            modelBuilder.Entity("BookmasterServer.Model.BookCover", b =>
                 {
-                    b.HasOne("BookmasterServer.Models.Book", "Book")
+                    b.HasOne("BookmasterServer.Model.Book", "Book")
                         .WithMany()
-                        .HasForeignKey("BookKey")
+                        .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Book");
                 });
 
-            modelBuilder.Entity("BookmasterServer.Models.Issue", b =>
+            modelBuilder.Entity("BookmasterServer.Model.Issue", b =>
                 {
-                    b.HasOne("BookmasterServer.Models.Book", "Book")
+                    b.HasOne("BookmasterServer.Model.Book", "Book")
                         .WithMany()
-                        .HasForeignKey("BookKey")
+                        .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BookmasterServer.Models.Customer", "Customer")
+                    b.HasOne("BookmasterServer.Model.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
