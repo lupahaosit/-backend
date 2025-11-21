@@ -49,8 +49,10 @@ builder.Services.AddDbContext<BookmasterServerContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IBookRepository>(factory => new BookRepository(factory.GetService<BookmasterServerContext>()));
+builder.Services.AddScoped<ICustomerRepository>(factory => new CustomerRepository(factory.GetService<BookmasterServerContext>()));
 
 builder.Services.AddScoped<ICatalogService>(factory => new CatalogService(factory.GetService<IBookRepository>()));
+builder.Services.AddScoped<ICustomerService>(factory => new CustomerService(factory.GetService<ICustomerRepository>()));
 
 builder.Services.AddScoped<IAuthService>(factory => new AuthService());
 
