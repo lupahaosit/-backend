@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Model.Interface
+﻿namespace BookmasterServer.Filter
 {
     public sealed class BookFilter(string title, string author, string subject)
     {

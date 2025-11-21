@@ -9,7 +9,7 @@ namespace BookmasterServer.Model
     {
         [Column("Id")]
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         [JsonProperty("id")]
         public string Id { get; set; } = null!;
 
@@ -19,6 +19,7 @@ namespace BookmasterServer.Model
         public required string CustomerId { get; set; }
 
         [ForeignKey("CustomerId")]
+        [Required]
         [JsonProperty("customer")]
         public required Customer Customer { get; set; }
 
@@ -28,6 +29,7 @@ namespace BookmasterServer.Model
         public required string BookId { get; set; }
 
         [ForeignKey("BookId")]
+        [Required]
         [JsonProperty("book")]
         public required Book Book { get; set; }
 

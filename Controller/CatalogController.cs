@@ -1,5 +1,6 @@
-﻿using BookmasterServer.Controller.Request;
-using BookmasterServer.Controller.Response;
+﻿using BookmasterServer.Config;
+using BookmasterServer.DTO.Request;
+using BookmasterServer.DTO.Response;
 using BookmasterServer.Model;
 using BookmasterServer.Service;
 using Microsoft.AspNetCore.Mvc;
@@ -72,7 +73,7 @@ namespace BookmasterServer.Controller
 
                 var bookCoversPaths = await _catalogService.GetCoversByBookId(id);
 
-                var bookCoversUrls = bookCoversPaths.Select(path => Request.Host + path);
+                var bookCoversUrls = bookCoversPaths.Select(path => $"https://{Request.Host}{path}");
 
                 return Ok(bookCoversUrls); // Список URL обложек
             }

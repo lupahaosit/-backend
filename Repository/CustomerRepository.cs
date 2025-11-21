@@ -1,6 +1,6 @@
 using BookmasterServer.Data;
+using BookmasterServer.Filter;
 using BookmasterServer.Model;
-using BookmasterServer.Model.Interface;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookmasterServer.Repository
@@ -11,10 +11,10 @@ namespace BookmasterServer.Repository
 
         public async Task<IQueryable<Customer>> GetCustomersByFilter(CustomerFilter customerFilter)
         {
-            var customers = _bookmasterServerContext.Customers.AsQueryable().AsNoTracking();
+            var customers = _bookmasterServerContext.Customers.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(customerFilter.id))
-                customers = customers.Where(customer => customer.Id.Contains(customerFilter.id));
+                customers = customers.Where(customer => customer.Id == customerFilter.id);
 
             if (!string.IsNullOrWhiteSpace(customerFilter.name))
                 customers = customers.Where(customer => customer.Name.Contains(customerFilter.name));
@@ -26,7 +26,7 @@ namespace BookmasterServer.Repository
 
         public async Task<Customer?> GetCustomerById(string id)
         {
-            var customers = _bookmasterServerContext.Customers.AsQueryable().AsNoTracking();
+            var customers = _bookmasterServerContext.Customers.AsQueryable();
 
             var customer = await customers.FirstOrDefaultAsync(customer => customer.Id == id);
 
@@ -35,7 +35,7 @@ namespace BookmasterServer.Repository
 
         public async Task<int> GetLastCustomerIdNum()
         {
-            var customers = _bookmasterServerContext.Customers.AsQueryable().AsNoTracking();
+            var customers = _bookmasterServerContext.Customers.AsQueryable();
 
             var existIdsNums = await customers
                 .Select(customer => customer.Id)
@@ -56,7 +56,7 @@ namespace BookmasterServer.Repository
 
         public async Task<Customer?> AddCustomer(Customer customer)
         {
-            var customers = _bookmasterServerContext.Customers.AsQueryable().AsNoTracking();
+            var customers = _bookmasterServerContext.Customers.AsQueryable();
 
             var isCustomerExists = await customers.AnyAsync(_customer => _customer.Id == customer.Id);
 

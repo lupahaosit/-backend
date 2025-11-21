@@ -54,4 +54,4 @@ TestResult.xml
 nunit-*.xml
 /.vs
 /appsettings.json
-/Secrets.cs
+/Config/Secrets.cs

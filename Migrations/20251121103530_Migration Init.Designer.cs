@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BookmasterServer.Migrations
 {
     [DbContext(typeof(BookmasterServerContext))]
-    [Migration("20251121035134_Migration Init")]
+    [Migration("20251121103530_Migration Init")]
     partial class MigrationInit
     {
         /// <inheritdoc />
@@ -58,7 +58,6 @@ namespace BookmasterServer.Migrations
             modelBuilder.Entity("BookmasterServer.Model.Author", b =>
                 {
                     b.Property<string>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("Id");
 
@@ -212,6 +211,7 @@ namespace BookmasterServer.Migrations
             modelBuilder.Entity("BookmasterServer.Model.Issue", b =>
                 {
                     b.Property<string>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("Id");
 

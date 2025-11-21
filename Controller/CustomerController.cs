@@ -1,8 +1,10 @@
-using BookmasterServer.Controller.Request;
-using BookmasterServer.Controller.Response;
+using BookmasterServer.DTO.Response;
+using BookmasterServer.DTO.Request;
 using BookmasterServer.Model;
 using BookmasterServer.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using BookmasterServer.Config;
 
 namespace BookmasterServer.Controller
 {
@@ -16,7 +18,7 @@ namespace BookmasterServer.Controller
         // GET /api/customers?id=&name=
         // Пример запроса: GET /api/customers?name=kenneth
         [HttpGet]
-        //[Authorize]
+        [Authorize]
         public async Task<ActionResult<List<Customer>>> GetCustomers(
             [FromQuery] string id = "",
             [FromQuery] string name = "")
@@ -32,7 +34,7 @@ namespace BookmasterServer.Controller
         // GET /api/customers/{id}
         // Пример запроса: GET /api/customers/C1005
         [HttpGet("{id}")]
-        //[Authorize]
+        [Authorize]
         public async Task<ActionResult<Customer>> GetCustomerById(
             [FromRoute] string id)
         {
@@ -51,7 +53,7 @@ namespace BookmasterServer.Controller
         // Создать нового клиента
         // POST /api/customers
         [HttpPost]
-        //[Authorize]
+        [Authorize]
         public async Task<ActionResult<Customer>> CreateCustomer(
             [FromBody] CreateCustomerRequest createCustomerRequest)
         {
@@ -76,7 +78,7 @@ namespace BookmasterServer.Controller
         // Обновить данные клиента
         // PUT /api/customers/{id}
         [HttpPut("{id}")]
-        //[Authorize]
+        [Authorize]
         public async Task<ActionResult<Customer>> Update(
             [FromRoute] string id,
             [FromBody] UpdateCustomerRequest request)

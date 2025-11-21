@@ -1,7 +1,7 @@
 ﻿using BookmasterServer.Model;
 
 
-namespace BookmasterServer.Controller.Response
+namespace BookmasterServer.DTO.Response
 {
     [Serializable]
     public sealed class AuthorDetailsResponse(Author author)

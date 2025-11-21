@@ -1,4 +1,4 @@
-using BookmasterServer.Controller.Request;
+using BookmasterServer.DTO.Request;
 using BookmasterServer.Model;
 
 namespace BookmasterServer.Service
@@ -7,7 +7,7 @@ namespace BookmasterServer.Service
     {
         public Task<List<Customer>> SearchCustomers(SearchCustomersRequest searchCustomersRequest);
 
-        public Task<Customer?> GetCustomerById(string id);
+        public Task<Customer> GetCustomerById(string id);
 
         public Task<Customer?> CreateCustomer(CreateCustomerRequest createCustomerRequest);
 

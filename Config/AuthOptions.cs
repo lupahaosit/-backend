@@ -1,4 +1,5 @@
-﻿using Microsoft.IdentityModel.Tokens;
+﻿using BookmasterServer.Config;
+using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
 namespace BookmasterServer.Data

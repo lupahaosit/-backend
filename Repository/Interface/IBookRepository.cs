@@ -1,5 +1,5 @@
-﻿using BookmasterServer.Model;
-using BookmasterServer.Model.Interface;
+﻿using BookmasterServer.Filter;
+using BookmasterServer.Model;
 
 namespace BookmasterServer.Repository
 {

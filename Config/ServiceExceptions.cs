@@ -1,8 +1,16 @@
-namespace BookmasterServer.Service
+namespace BookmasterServer.Config
 {
     public sealed class ConflictServiceException(string message) : Exception(message) { }
 
     public sealed class NotFoundServiceException(string message) : Exception(message) { }
+
+    public sealed class AlreadyIssuedServiceException(string message) : Exception(message) { }
+
+    public sealed class AlreadyNotIssuedServiceException(string message) : Exception(message) { }
+
+    public sealed class IssuedByAnotherCustomerServiceException(string message) : Exception(message) { }
+
+    public sealed class NotIssuedServiceException(string message) : Exception(message) { }
 
     public sealed class ValidationServiceException : Exception
     {

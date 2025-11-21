@@ -2,7 +2,7 @@
 using Newtonsoft.Json;
 
 
-namespace BookmasterServer.Controller.Response
+namespace BookmasterServer.DTO.Response
 {
     [Serializable]
     public sealed class BookDetailsResponse(Book book)

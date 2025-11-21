@@ -1,8 +1,9 @@
-﻿using BookmasterServer.Controller.Request;
-using BookmasterServer.Controller.Response;
-using BookmasterServer.Model.Interface;
+﻿using BookmasterServer.DTO.Request;
+using BookmasterServer.DTO.Response;
+using BookmasterServer.Filter;
 using BookmasterServer.Repository;
 using Microsoft.EntityFrameworkCore;
+using BookmasterServer.Config;
 
 namespace BookmasterServer.Service
 {

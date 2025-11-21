@@ -9,7 +9,7 @@ namespace BookmasterServer.Model
     {
         [Column("Id")]
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [JsonProperty("id")]
         public required string Id { get; set; }
 

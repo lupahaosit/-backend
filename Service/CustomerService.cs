@@ -1,9 +1,10 @@
-using BookmasterServer.Controller.Request;
+using BookmasterServer.DTO.Request;
 using BookmasterServer.Model;
-using BookmasterServer.Model.Interface;
+using BookmasterServer.Filter;
 using BookmasterServer.Repository;
 using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
+using BookmasterServer.Config;
 
 namespace BookmasterServer.Service
 {
@@ -22,7 +23,7 @@ namespace BookmasterServer.Service
             return await customers.ToListAsync();
         }
 
-        public async Task<Customer?> GetCustomerById(string id)
+        public async Task<Customer> GetCustomerById(string id)
         {
             var customer = await _customerRepository.GetCustomerById(id) ?? throw new NotFoundServiceException($"Клиент с идентификатором {id} не найден");
 

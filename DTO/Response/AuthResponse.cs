@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Controller.Response
+﻿namespace BookmasterServer.DTO.Response
 {
     [Serializable]
     public class AuthResponse(string token, string role)

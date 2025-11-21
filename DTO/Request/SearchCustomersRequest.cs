@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Controller.Request
+﻿namespace BookmasterServer.DTO.Request
 {
 
     public class SearchCustomersRequest(string? id, string? name)

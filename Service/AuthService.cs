@@ -1,6 +1,6 @@
-﻿using BookmasterServer.Controller.Request;
-using BookmasterServer.Controller.Response;
-using BookmasterServer.Data;
+﻿using BookmasterServer.Data;
+using BookmasterServer.DTO.Request;
+using BookmasterServer.DTO.Response;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;

@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Controller.Request
+﻿namespace BookmasterServer.DTO.Request
 {
 
     public class SearchBooksRequest(string? title, string? author, string? subject, int pageSize, int page)

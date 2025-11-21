@@ -3,11 +3,11 @@ using BookmasterServer.Repository;
 using BookmasterServer.Service;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,14 +45,23 @@ builder.Services.AddSwaggerGen(options =>
   });
 });
 
+builder.Services.AddCors();
+
 builder.Services.AddDbContext<BookmasterServerContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IBookRepository>(factory => new BookRepository(factory.GetService<BookmasterServerContext>()));
 builder.Services.AddScoped<ICustomerRepository>(factory => new CustomerRepository(factory.GetService<BookmasterServerContext>()));
+builder.Services.AddScoped<IIssueRepository>(factory => new IssueRepository(factory.GetService<BookmasterServerContext>()));
 
 builder.Services.AddScoped<ICatalogService>(factory => new CatalogService(factory.GetService<IBookRepository>()));
 builder.Services.AddScoped<ICustomerService>(factory => new CustomerService(factory.GetService<ICustomerRepository>()));
+builder.Services.AddScoped<ICirculationService>(factory => new CirculationService(
+    factory.GetService<IIssueRepository>(),
+    factory.GetService<IBookRepository>(),
+    factory.GetService<ICatalogService>(), 
+    factory.GetService<ICustomerService>()
+   ));
 
 builder.Services.AddScoped<IAuthService>(factory => new AuthService());
 
@@ -79,8 +88,8 @@ app.UseStaticFiles();
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(
-            Path.Combine(builder.Environment.ContentRootPath, "Media")),
-    RequestPath = "/media"
+            Path.Combine(builder.Environment.ContentRootPath, "StaticData")),
+    RequestPath = "/staticdata"
 });
 
 if (app.Environment.IsDevelopment())
@@ -88,6 +97,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors(builder => builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
 
 app.UseHttpsRedirection();
 

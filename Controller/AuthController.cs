@@ -1,5 +1,5 @@
-﻿using BookmasterServer.Controller.Request;
-using BookmasterServer.Controller.Response;
+﻿using BookmasterServer.DTO.Request;
+using BookmasterServer.DTO.Response;
 using BookmasterServer.Service;
 using Microsoft.AspNetCore.Mvc;
 

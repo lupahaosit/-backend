@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Controller.Request
+﻿namespace BookmasterServer.DTO.Request
 {
 
     public class AuthRequest(string? username, string? password)

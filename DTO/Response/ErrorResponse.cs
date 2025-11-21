@@ -1,4 +1,4 @@
-namespace BookmasterServer.Controller.Response
+namespace BookmasterServer.DTO.Response
 {
     public class ErrorResponse(string message)
     {
