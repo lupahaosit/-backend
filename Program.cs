@@ -62,6 +62,10 @@ builder.Services.AddScoped<ICirculationService>(factory => new CirculationServic
     factory.GetService<ICatalogService>(), 
     factory.GetService<ICustomerService>()
    ));
+builder.Services.AddScoped<IReportsService>(factory => new ReportsService(
+    factory.GetService<IIssueRepository>(),
+    factory.GetService<IBookRepository>()
+   ));
 
 builder.Services.AddScoped<IAuthService>(factory => new AuthService());
 

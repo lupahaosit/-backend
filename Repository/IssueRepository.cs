@@ -14,12 +14,21 @@ namespace BookmasterServer.Repository
         {
             var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
 
-            issues = issues.Where(issue => issue.CustomerId == issueFilter.customerId);
+            if (!string.IsNullOrWhiteSpace(issueFilter.customerId))
+                issues = issues.Where(issue => issue.CustomerId == issueFilter.customerId);
 
-            if (issueFilter.isOpen)
-                issues = issues.Where(issue => issue.ReturnDate == null);
-            else
-                issues = issues.Where(issue => issue.ReturnDate != null);
+            if (!string.IsNullOrWhiteSpace(issueFilter.bookId))
+                issues = issues.Where(issue => issue.BookId == issueFilter.bookId);
+
+            if (issueFilter.isOpen.HasValue)
+            {
+                issues = issueFilter.isOpen.Value
+                    ? issues.Where(issue => issue.ReturnDate == null)
+                    : issues.Where(issue => issue.ReturnDate != null);
+            }
+
+            if (issueFilter.returnUntilBefore.HasValue)
+                issues = issues.Where(issue => issue.ReturnUntil < issueFilter.returnUntilBefore.Value);
 
             return issues;
         }
