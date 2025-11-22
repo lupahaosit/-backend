@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BookmasterServer.Migrations
 {
-    [DbContext(typeof(BookmasterServerContext))]
+    [DbContext(typeof(BookmasterServerSQLDBContext))]
     [Migration("20251116135455_Migration 8")]
     partial class Migration8
     {

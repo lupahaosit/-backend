@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BookmasterServer.Migrations
 {
-    [DbContext(typeof(BookmasterServerContext))]
+    [DbContext(typeof(BookmasterServerSQLDBContext))]
     [Migration("20251027061755_init migration")]
     partial class initmigration
     {

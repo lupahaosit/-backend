@@ -10,16 +10,16 @@ namespace BookmasterServer.Repository
 {
     public class BookRepository : IBookRepository
     {
-        private BookmasterServerContext _bookmasterServerContext;
+        private BookmasterServerSQLDBContext _bookmasterServerSqldbContext;
 
-        public BookRepository(BookmasterServerContext bookmasterServerContext)
+        public BookRepository(BookmasterServerSQLDBContext bookmasterServerSqldbContext)
         {
-            _bookmasterServerContext = bookmasterServerContext;
+            _bookmasterServerSqldbContext = bookmasterServerSqldbContext;
         }
 
         public async Task<IQueryable<Book>> GetBooksByFilter(BookFilter bookFilter, int pageSize, int page)
         {
-            IQueryable<Book> books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
+            IQueryable<Book> books = _bookmasterServerSqldbContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
 
             var result = books;
 
@@ -37,7 +37,7 @@ namespace BookmasterServer.Repository
 
         public async Task<Book?> GetBookByKey(string bookKey)
         {
-            IQueryable<Book> books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
+            IQueryable<Book> books = _bookmasterServerSqldbContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects);
 
             var result = await books.FirstOrDefaultAsync(book => book.Key == bookKey);
 
@@ -46,7 +46,7 @@ namespace BookmasterServer.Repository
 
         public async Task<IQueryable<BookCover>> GetCoversByBookKey(string bookKey)
         {
-            IQueryable<BookCover> bookCovers = _bookmasterServerContext.BookCovers;
+            IQueryable<BookCover> bookCovers = _bookmasterServerSqldbContext.BookCovers;
 
             var result = bookCovers.Where(bookCover => bookCover.BookKey == bookKey);
 
