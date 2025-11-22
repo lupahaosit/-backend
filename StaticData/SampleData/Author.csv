@@ -1,4 +1,12 @@
 Id,Name,Bio,BirthDate,DeathDate,Wikipedia
-1,William Shakespeare,"William Shakespeare was an English playwright, poet and actor. He is widely regarded as the greatest writer in the English language and the world's pre-eminent dramatist. He is often called England's national poet and the ""Bard of Avon"" or simply ""the Bard"". His extant works, including collaborations, consist of some 39 plays, 154 sonnets, three long narrative poems and a few other verses, some of uncertain authorship. His plays have been translated into every major living language and are performed more often than those of any other playwright. Shakespeare remains arguably the most influential writer in the English language, and his works continue to be studied and reinterpreted.",1564-04-23,1616-04-23,https://en.wikipedia.org/wiki/William_Shakespeare
-2,Jerome K. Jerome,NULL,1859-05-02,1927-06-14,https://en.wikipedia.org/wiki/Jerome_K._Jerome
-3,John Doe,NULL,NULL,NULL,NULL
+1,William Shakespeare,"English playwright, poet and actor.",1564-04-23,1616-04-23,https://en.wikipedia.org/wiki/William_Shakespeare
+2,Jerome K. Jerome,"English writer best known for Three Men in a Boat.",1859-05-02,1927-06-14,https://en.wikipedia.org/wiki/Jerome_K._Jerome
+3,John Doe,,,
+4,George Orwell,"English novelist and essayist.",1903-06-25,1950-01-21,https://en.wikipedia.org/wiki/George_Orwell
+5,Frank Herbert,"American science-fiction author.",1920-10-08,1986-02-11,https://en.wikipedia.org/wiki/Frank_Herbert
+6,Jane Austen,"English novelist known for realism and social commentary.",1775-12-16,1817-07-18,https://en.wikipedia.org/wiki/Jane_Austen
+7,J. R. R. Tolkien,"English writer and philologist.",1892-01-03,1973-09-02,https://en.wikipedia.org/wiki/J._R._R._Tolkien
+8,Fyodor Dostoevsky,"Russian novelist and philosopher.",1821-11-11,1881-02-09,https://en.wikipedia.org/wiki/Fyodor_Dostoevsky
+9,J. D. Salinger,"American writer known for The Catcher in the Rye.",1919-01-01,2010-01-27,https://en.wikipedia.org/wiki/J._D._Salinger
+10,Harper Lee,"American novelist famous for To Kill a Mockingbird.",1926-04-28,2016-02-19,https://en.wikipedia.org/wiki/Harper_Lee
+11,Antoine de Saint-Exupery,"French writer, poet, and aviator.",1900-06-29,1944-07-31,https://en.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry

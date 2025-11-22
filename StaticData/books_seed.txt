@@ -1,0 +1,84 @@
+
+DELETE FROM AuthorBook;
+DELETE FROM BookBookSubject;
+DELETE FROM BookCover;
+DELETE FROM Book;
+DELETE FROM Author;
+DELETE FROM BookSubject;
+
+INSERT INTO BookSubject (Id, Subject) VALUES
+('1', 'Shakespearean tragedy'),
+('2', 'Classic'),
+('3', 'Humor'),
+('4', 'Dystopia'),
+('5', 'Science fiction'),
+('6', 'Romance'),
+('7', 'Fantasy'),
+('8', 'Psychological fiction'),
+('9', 'Coming-of-age'),
+('10', 'Southern Gothic'),
+('11', 'Philosophical tale');
+
+INSERT INTO Author (Id, Name, BirthDate, DeathDate, Bio, Wikipedia) VALUES
+('1', 'William Shakespeare', '1564-04-23', '1616-04-23', 'English playwright, poet and actor.', 'https://en.wikipedia.org/wiki/William_Shakespeare'),
+('2', 'Jerome K. Jerome', '1859-05-02', '1927-06-14', 'English writer best known for Three Men in a Boat.', 'https://en.wikipedia.org/wiki/Jerome_K._Jerome'),
+('3', 'John Doe', NULL, NULL, NULL, NULL),
+('4', 'George Orwell', '1903-06-25', '1950-01-21', 'English novelist and essayist.', 'https://en.wikipedia.org/wiki/George_Orwell'),
+('5', 'Frank Herbert', '1920-10-08', '1986-02-11', 'American science-fiction author.', 'https://en.wikipedia.org/wiki/Frank_Herbert'),
+('6', 'Jane Austen', '1775-12-16', '1817-07-18', 'English novelist known for realism and social commentary.', 'https://en.wikipedia.org/wiki/Jane_Austen'),
+('7', 'J. R. R. Tolkien', '1892-01-03', '1973-09-02', 'English writer and philologist.', 'https://en.wikipedia.org/wiki/J._R._R._Tolkien'),
+('8', 'Fyodor Dostoevsky', '1821-11-11', '1881-02-09', 'Russian novelist and philosopher.', 'https://en.wikipedia.org/wiki/Fyodor_Dostoevsky'),
+('9', 'J. D. Salinger', '1919-01-01', '2010-01-27', 'American writer known for The Catcher in the Rye.', 'https://en.wikipedia.org/wiki/J._D._Salinger'),
+('10', 'Harper Lee', '1926-04-28', '2016-02-19', 'American novelist famous for To Kill a Mockingbird.', 'https://en.wikipedia.org/wiki/Harper_Lee'),
+('11', 'Antoine de Saint-Exupery', '1900-06-29', '1944-07-31', 'French writer, poet, and aviator.', 'https://en.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry');
+
+INSERT INTO Book (Id, Title, Subtitle, FirstPublishDate, Description) VALUES
+('1', 'Hamlet', 'The Tragedy of Hamlet, Prince of Denmark', '1599', 'Prince Hamlet seeks revenge after his father is murdered.'),
+('2', 'Three Men in a Boat', NULL, '1889', 'Humorous account of a Thames boating holiday.'),
+('3', '1984', NULL, '1949', 'Dystopian society under total surveillance and control.'),
+('4', 'Dune', NULL, '1965', 'Epic science-fiction saga on the desert planet Arrakis.'),
+('5', 'Pride and Prejudice', NULL, '1813', 'Romantic satire of manners in Regency England.'),
+('6', 'The Hobbit', NULL, '1937', 'Bilbo Baggins embarks on an adventure to reclaim treasure.'),
+('7', 'Crime and Punishment', NULL, '1866', 'A young student wrestles with guilt after a crime.'),
+('8', 'The Catcher in the Rye', NULL, '1951', 'Holden Caulfield recounts a restless wander through New York.'),
+('9', 'To Kill a Mockingbird', NULL, '1960', 'A coming-of-age tale about justice in the American South.'),
+('10', 'The Little Prince', NULL, '1943', 'A pilot meets a young prince traveling from planet to planet.');
+
+INSERT INTO BookCover (Id, FileName, BookId) VALUES
+('1', 'hamlet_1.jpg', '1'),
+('2', 'three_man_1.jpg', '2'),
+('3', 'three_man_2.jpg', '2');
+
+INSERT INTO AuthorBook (AuthorsId, BooksId) VALUES
+('1', '1'),
+('2', '2'),
+('4', '3'),
+('5', '4'),
+('6', '5'),
+('7', '6'),
+('8', '7'),
+('9', '8'),
+('10', '9'),
+('11', '10');
+
+INSERT INTO BookBookSubject (BookSubjectsId, BooksId) VALUES
+('1', '1'),
+('2', '1'),
+('2', '2'),
+('3', '2'),
+('4', '3'),
+('2', '3'),
+('5', '4'),
+('7', '4'),
+('6', '5'),
+('2', '5'),
+('7', '6'),
+('2', '6'),
+('8', '7'),
+('2', '7'),
+('9', '8'),
+('2', '8'),
+('10', '9'),
+('2', '9'),
+('11', '10'),
+('2', '10');
