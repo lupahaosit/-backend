@@ -1,7 +1,6 @@
--- Тестовые данные для всех таблиц (SQL Server).
--- Порядок: очистка зависимостей -> заполнение справочников -> связи -> выдачи.
+-- Reports seed (SQL Server style)
+-- Order matters: clear junction tables first, then dependent tables, then fill.
 
--- Очистка (учитываем внешние ключи)
 DELETE FROM AuthorBook;
 DELETE FROM BookBookSubject;
 DELETE FROM BookCover;
@@ -11,56 +10,56 @@ DELETE FROM Author;
 DELETE FROM BookSubject;
 DELETE FROM Customer;
 
--- Клиенты
+-- Customers
 INSERT INTO Customer (Id, Name, Address, Zip, City, Phone, Email) VALUES
-('C1001', 'Алексей Морозов', 'ул. Центральная, 10', '101000', 'Москва', '79030000001', 'alexey@example.com'),
-('C1002', 'Мария Орлова', 'пр. Мира, 25', '190000', 'Санкт-Петербург', '79030000002', 'maria@example.com'),
-('C1003', 'Дмитрий Волков', 'ул. Ленина, 5', '630000', 'Новосибирск', '79030000003', 'dmitry@example.com'),
-('C1004', 'Анна Смирнова', 'ул. Южная, 7', '350000', 'Краснодар', '79030000004', 'anna@example.com'),
-('C1005', 'Иван Петров', 'ул. Северная, 3', '420000', 'Казань', '79030000005', 'ivan@example.com');
+('C1001', 'Alexey Smirnov', '10 Nevsky Ave', '101000', 'Moscow', '79030000001', 'alexey@example.com'),
+('C1002', 'Maria Petrova', '25 Fontanka St', '190000', 'Saint Petersburg', '79030000002', 'maria@example.com'),
+('C1003', 'Dmitry Ivanov', '5 Bauman St', '630000', 'Novosibirsk', '79030000003', 'dmitry@example.com'),
+('C1004', 'Anna Volkova', '7 Krasnaya St', '350000', 'Krasnodar', '79030000004', 'anna@example.com'),
+('C1005', 'Ivan Sergeev', '3 Kremlyovskaya St', '420000', 'Kazan', '79030000005', 'ivan@example.com');
 
--- Авторы
+-- Authors
 INSERT INTO Author (Id, Name, BirthDate, DeathDate, Bio, Wikipedia) VALUES
-('A001', 'Герман Мелвилл', '1819-08-01', '1891-09-28', 'Американский писатель, автор "Моби Дика".', NULL),
-('A002', 'Дэн Браун', '1964-06-22', NULL, 'Американский писатель, автор "Кода да Винчи".', NULL),
-('A003', 'Эрих Мария Ремарк', '1898-06-22', '1970-09-25', 'Немецкий писатель, автор "Трёх товарищей".', NULL),
-('A004', 'Джордж Оруэлл', '1903-06-25', '1950-01-21', 'Английский писатель, автор антиутопии "1984".', NULL),
-('A005', 'Аркадий и Борис Стругацкие', NULL, NULL, 'Советские писатели-фантасты, авторы "Пикника на обочине".', NULL),
-('A006', 'Дж.К. Роулинг', '1965-07-31', NULL, 'Британская писательница, автор серии о Гарри Поттере.', NULL),
-('A007', 'Фрэнк Герберт', '1920-10-08', '1986-02-11', 'Американский писатель, автор "Дюны".', NULL),
-('A008', 'Дэниел Киз', '1927-08-09', '2014-06-15', 'Американский писатель, автор "Цветов для Элджернона".', NULL),
-('A009', 'Михаил Булгаков', '1891-05-15', '1940-03-10', 'Русский писатель, автор "Мастера и Маргариты".', NULL),
-('A010', 'Фёдор Достоевский', '1821-11-11', '1881-02-09', 'Русский писатель, автор "Преступления и наказания".', NULL);
+('A001', 'Herman Melville', '1819-08-01', '1891-09-28', 'American novelist best known for Moby-Dick.', NULL),
+('A002', 'Dan Brown', '1964-06-22', NULL, 'American author of thriller novels.', NULL),
+('A003', 'J. R. R. Tolkien', '1892-01-03', '1973-09-02', 'English writer and philologist.', NULL),
+('A004', 'George Orwell', '1903-06-25', '1950-01-21', 'English novelist and essayist.', NULL),
+('A005', 'Richard Adams', '1920-05-09', '2016-12-24', 'English novelist, author of Watership Down.', NULL),
+('A006', 'J. K. Rowling', '1965-07-31', NULL, 'British author of the Harry Potter series.', NULL),
+('A007', 'Frank Herbert', '1920-10-08', '1986-02-11', 'American science-fiction author.', NULL),
+('A008', 'Gabriel Garcia Marquez', '1927-03-06', '2014-04-17', 'Colombian novelist, author of One Hundred Years of Solitude.', NULL),
+('A009', 'Fyodor Dostoevsky', '1821-11-11', '1881-02-09', 'Russian novelist and philosopher.', NULL),
+('A010', 'J. D. Salinger', '1919-01-01', '2010-01-27', 'American writer known for The Catcher in the Rye.', NULL);
 
--- Темы/жанры
+-- Subjects
 INSERT INTO BookSubject (Id, Subject) VALUES
-('S001', 'Классика'),
-('S002', 'Фантастика'),
-('S003', 'Триллер'),
-('S004', 'Фэнтези'),
-('S005', 'Антиутопия'),
-('S006', 'Роман'),
-('S007', 'Научная фантастика');
+('S001', 'Adventure'),
+('S002', 'Classic'),
+('S003', 'Humor'),
+('S004', 'Dystopia'),
+('S005', 'Science fiction'),
+('S006', 'Fantasy'),
+('S007', 'Psychological fiction');
 
--- Книги (10 штук)
+-- Books (10 items)
 INSERT INTO Book (Id, Title, Subtitle, FirstPublishDate, Description) VALUES
-('B001', 'Моби Дик, или Белый Кит', 'Классический роман', '1851', 'История капитана Ахава и белого кита.'),
-('B002', 'Код да Винчи', NULL, '2003', 'Детективный триллер.'),
-('B003', 'Три товарища', NULL, '1937', 'Роман Э.М. Ремарка.'),
-('B004', '1984', NULL, '1949', 'Антиутопия Джорджа Оруэлла.'),
-('B005', 'Пикник на обочине', NULL, '1972', 'Фантастика братьев Стругацких.'),
-('B006', 'Гарри Поттер и Философский камень', NULL, '1997', 'Фэнтези о юном волшебнике.'),
-('B007', 'Дюна', NULL, '1965', 'Эпическая сага Фрэнка Герберта.'),
-('B008', 'Цветы для Элджернона', NULL, '1966', 'Научная фантастика.'),
-('B009', 'Мастер и Маргарита', NULL, '1967', 'Роман Михаила Булгакова.'),
-('B010', 'Преступление и наказание', NULL, '1866', 'Роман Фёдора Достоевского.');
+('B001', 'Moby-Dick', 'The Whale', '1851', 'Captain Ahab obsessively hunts the white whale.'),
+('B002', 'The Da Vinci Code', NULL, '2003', 'A symbologist unravels a conspiracy hidden in Renaissance art.'),
+('B003', 'The Hobbit', NULL, '1937', 'Bilbo Baggins joins a quest to reclaim dwarven treasure.'),
+('B004', '1984', NULL, '1949', 'A totalitarian regime controls every aspect of life.'),
+('B005', 'Watership Down', NULL, '1972', 'A band of rabbits searches for a safe new home.'),
+('B006', 'Harry Potter and the Philosopher''s Stone', NULL, '1997', 'A young wizard discovers his heritage and attends Hogwarts.'),
+('B007', 'Dune', NULL, '1965', 'Noble houses vie for control of the desert planet Arrakis.'),
+('B008', 'One Hundred Years of Solitude', NULL, '1967', 'The Buendia family saga unfolds in Macondo.'),
+('B009', 'Crime and Punishment', NULL, '1866', 'A student grapples with guilt after committing a crime.'),
+('B010', 'The Catcher in the Rye', NULL, '1951', 'Holden Caulfield recounts his restless days in New York.');
 
--- Обложки (2 примера, файлы должны лежать в /staticdata/media/books/{BookId}/)
+-- Covers (stored under /staticdata/media/books/{BookId}/)
 INSERT INTO BookCover (Id, FileName, BookId) VALUES
 ('COV001', 'b001_cover.jpg', 'B001'),
 ('COV002', 'b002_cover.jpg', 'B002');
 
--- Связи книга-автор (AuthorBook)
+-- Author to Book links
 INSERT INTO AuthorBook (AuthorsId, BooksId) VALUES
 ('A001', 'B001'),
 ('A002', 'B002'),
@@ -73,28 +72,38 @@ INSERT INTO AuthorBook (AuthorsId, BooksId) VALUES
 ('A009', 'B009'),
 ('A010', 'B010');
 
--- Связи книга-тематика (BookBookSubject)
+-- Book to Subject links
 INSERT INTO BookBookSubject (BookSubjectsId, BooksId) VALUES
 ('S001', 'B001'),
+('S002', 'B001'),
+('S002', 'B002'),
 ('S003', 'B002'),
 ('S006', 'B003'),
-('S005', 'B004'),
+('S002', 'B003'),
+('S004', 'B004'),
+('S002', 'B004'),
+('S001', 'B005'),
 ('S002', 'B005'),
-('S004', 'B006'),
+('S006', 'B006'),
+('S002', 'B006'),
+('S005', 'B007'),
 ('S002', 'B007'),
-('S007', 'B008'),
-('S006', 'B009'),
-('S006', 'B010');
+('S001', 'B008'),
+('S002', 'B008'),
+('S007', 'B009'),
+('S002', 'B009'),
+('S002', 'B010'),
+('S007', 'B010');
 
--- Выдачи: открытые просроченные, открытые в срок, закрытые вовремя/с опозданием
+-- Issues: mix of pending returns and returned items
 INSERT INTO Issue (CustomerId, BookId, DateOfIssue, ReturnUntil, ReturnDate, RenewCount) VALUES
-('C1001', 'B001', '2025-09-25', '2025-10-10', NULL, 0),         -- открыта, просрочена (reminder)
-('C1002', 'B002', '2025-09-20', '2025-10-05', NULL, 0),         -- открыта, просрочена (reminder)
-('C1003', 'B003', '2025-08-30', '2025-09-15', '2025-09-12', 0), -- закрыта вовремя
-('C1001', 'B004', '2025-08-20', '2025-09-05', '2025-09-20', 0), -- закрыта с опозданием
-('C1002', 'B005', '2025-11-15', '2025-12-01', NULL, 0),         -- открыта, ещё не просрочена
-('C1004', 'B006', '2025-07-10', '2025-07-30', '2025-07-29', 0), -- закрыта вовремя
-('C1005', 'B007', '2025-07-01', '2025-07-20', '2025-07-28', 0), -- закрыта с опозданием
-('C1001', 'B008', '2025-09-10', '2025-09-25', NULL, 0),         -- открыта, просрочена (reminder)
-('C1003', 'B009', '2025-08-05', '2025-08-25', '2025-08-24', 0), -- закрыта вовремя
-('C1004', 'B010', '2025-09-05', '2025-09-20', NULL, 0);         -- открыта, просрочена (reminder)
+('C1001', 'B001', '2025-09-25', '2025-10-10', NULL, 0),         -- not returned, overdue reminder
+('C1002', 'B002', '2025-09-20', '2025-10-05', NULL, 0),         -- not returned, overdue reminder
+('C1003', 'B003', '2025-08-30', '2025-09-15', '2025-09-12', 0), -- returned on time
+('C1001', 'B004', '2025-08-20', '2025-09-05', '2025-09-20', 0), -- returned late
+('C1002', 'B005', '2025-11-15', '2025-12-01', NULL, 0),         -- checked out, not due yet
+('C1004', 'B006', '2025-07-10', '2025-07-30', '2025-07-29', 0), -- returned on time
+('C1005', 'B007', '2025-07-01', '2025-07-20', '2025-07-28', 0), -- returned late
+('C1001', 'B008', '2025-09-10', '2025-09-25', NULL, 0),         -- not returned, overdue reminder
+('C1003', 'B009', '2025-08-05', '2025-08-25', '2025-08-24', 0), -- returned on time
+('C1004', 'B010', '2025-09-05', '2025-09-20', NULL, 0);         -- not returned, overdue reminder
