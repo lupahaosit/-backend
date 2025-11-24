@@ -1,0 +1,112 @@
+-- Reports seed (SQL Server style)
+-- Order matters: clear junction tables first, then dependent tables, then fill.
+
+-- Cleaning (taking into account foreign keys)
+DELETE FROM Bookmaster.dbo.AuthorBook;
+DELETE FROM Bookmaster.dbo.BookBookSubject;
+DELETE FROM Bookmaster.dbo.BookCover;
+DELETE FROM Bookmaster.dbo.Issue;
+DELETE FROM Bookmaster.dbo.Book;
+DELETE FROM Bookmaster.dbo.Author;
+DELETE FROM Bookmaster.dbo.BookSubject;
+DELETE FROM Bookmaster.dbo.Customer;
+
+-- Customers
+INSERT INTO Bookmaster.dbo.Customer (Id, Name, Address, Zip, City, Phone, Email) VALUES
+('C1001', 'Alexey Smirnov', '10 Nevsky Ave', '101000', 'Moscow', '79030000001', 'alexey@example.com'),
+('C1002', 'Maria Petrova', '25 Fontanka St', '190000', 'Saint Petersburg', '79030000002', 'maria@example.com'),
+('C1003', 'Dmitry Ivanov', '5 Bauman St', '630000', 'Novosibirsk', '79030000003', 'dmitry@example.com'),
+('C1004', 'Anna Volkova', '7 Krasnaya St', '350000', 'Krasnodar', '79030000004', 'anna@example.com'),
+('C1005', 'Ivan Sergeev', '3 Kremlyovskaya St', '420000', 'Kazan', '79030000005', 'ivan@example.com');
+
+-- Authors
+INSERT INTO Bookmaster.dbo.Author (Id, Name, BirthDate, DeathDate, Bio, Wikipedia) VALUES
+('A001', 'Herman Melville', '1819-08-01', '1891-09-28', 'American novelist best known for Moby-Dick.', NULL),
+('A002', 'Dan Brown', '1964-06-22', NULL, 'American author of thriller novels.', NULL),
+('A003', 'J. R. R. Tolkien', '1892-01-03', '1973-09-02', 'English writer and philologist.', NULL),
+('A004', 'George Orwell', '1903-06-25', '1950-01-21', 'English novelist and essayist.', 'https://en.wikipedia.org/wiki/George_Orwell'),
+('A005', 'Richard Adams', '1920-05-09', '2016-12-24', 'English novelist, author of Watership Down.', NULL),
+('A006', 'J. K. Rowling', '1965-07-31', NULL, 'British author of the Harry Potter series.', NULL),
+('A007', 'Frank Herbert', '1920-10-08', '1986-02-11', 'American science-fiction author.', NULL),
+('A008', 'Gabriel Garcia Marquez', '1927-03-06', '2014-04-17', 'Colombian novelist, author of One Hundred Years of Solitude.', NULL),
+('A009', 'Fyodor Dostoevsky', '1821-11-11', '1881-02-09', 'Russian novelist and philosopher.', NULL),
+('A010', 'J. D. Salinger', '1919-01-01', '2010-01-27', 'American writer known for The Catcher in the Rye.', NULL);
+
+-- Subjects
+INSERT INTO Bookmaster.dbo.BookSubject (Id, Subject) VALUES
+('S001', 'Adventure'),
+('S002', 'Classic'),
+('S003', 'Humor'),
+('S004', 'Dystopia'),
+('S005', 'Science fiction'),
+('S006', 'Fantasy'),
+('S007', 'Psychological fiction');
+
+-- Books (10 items)
+INSERT INTO Bookmaster.dbo.Book (Id, Title, Subtitle, FirstPublishDate, Description) VALUES
+('B001', 'Moby-Dick', 'The Whale', '1851', 'Captain Ahab obsessively hunts the white whale.'),
+('B002', 'The Da Vinci Code', NULL, '2003', 'A symbologist unravels a conspiracy hidden in Renaissance art.'),
+('B003', 'The Hobbit', NULL, '1937', 'Bilbo Baggins joins a quest to reclaim dwarven treasure.'),
+('B004', '1984', NULL, '1949', 'A totalitarian regime controls every aspect of life.'),
+('B005', 'Watership Down', NULL, '1972', 'A band of rabbits searches for a safe new home.'),
+('B006', 'Harry Potter and the Philosopher''s Stone', NULL, '1997', 'A young wizard discovers his heritage and attends Hogwarts.'),
+('B007', 'Dune', NULL, '1965', 'Noble houses vie for control of the desert planet Arrakis.'),
+('B008', 'One Hundred Years of Solitude', NULL, '1967', 'The Buendia family saga unfolds in Macondo.'),
+('B009', 'Crime and Punishment', NULL, '1866', 'A student grapples with guilt after committing a crime.'),
+('B010', 'The Catcher in the Rye', NULL, '1951', 'Holden Caulfield recounts his restless days in New York.');
+
+-- Covers (stored under /staticdata/media/books/{BookId}/)
+INSERT INTO Bookmaster.dbo.BookCover (Id, FileName, BookId) VALUES
+('COV001', 'b001_cover.jpg', 'B001'),
+('COV002', 'b002_cover.jpg', 'B002'),
+('COV003', 'b004_cover.jpg', 'B004'),
+('COV004', 'b004_cover_2.jpg', 'B004');
+
+-- Author to Book links
+INSERT INTO Bookmaster.dbo.AuthorBook (AuthorsId, BooksId) VALUES
+('A001', 'B001'),
+('A002', 'B002'),
+('A003', 'B003'),
+('A004', 'B004'),
+('A005', 'B005'),
+('A006', 'B006'),
+('A007', 'B007'),
+('A008', 'B008'),
+('A009', 'B009'),
+('A010', 'B010');
+
+-- Book to Subject links
+INSERT INTO Bookmaster.dbo.BookBookSubject (BookSubjectsId, BooksId) VALUES
+('S001', 'B001'),
+('S002', 'B001'),
+('S002', 'B002'),
+('S003', 'B002'),
+('S006', 'B003'),
+('S002', 'B003'),
+('S004', 'B004'),
+('S002', 'B004'),
+('S001', 'B005'),
+('S002', 'B005'),
+('S006', 'B006'),
+('S002', 'B006'),
+('S005', 'B007'),
+('S002', 'B007'),
+('S001', 'B008'),
+('S002', 'B008'),
+('S007', 'B009'),
+('S002', 'B009'),
+('S002', 'B010'),
+('S007', 'B010');
+
+-- Issues: mix of pending returns and returned items
+INSERT INTO Bookmaster.dbo.Issue (Id, CustomerId, BookId, DateOfIssue, ReturnUntil, ReturnDate, RenewCount) VALUES
+('4f5b8d59-9f4b-4a76-a7d3-2b94e5a273f4', 'C1001', 'B001', '2025-09-25', '2025-10-10', NULL, 0),         -- not returned, overdue reminder
+('c2a1b2d3-4e6f-4d8e-9c1d-2f3c4e5d6b7f', 'C1002', 'B004', '2025-09-20', '2025-10-05', NULL, 0),         -- not returned, overdue reminder
+('8d7a6e5c-3f2e-4b1a-9d8e-1c2b3a4d5e6f', 'C1003', 'B003', '2025-08-30', '2025-09-15', '2025-09-12', 0), -- returned on time
+('a9d0b7c2-1f3e-4a9b-8f7c-4d3e2f1a5b6c', 'C1001', 'B004', '2025-08-20', '2025-09-05', '2025-09-20', 0), -- returned late
+('5e4f6a7b-8c9d-4e5f-1a2b-3c4d5e6f7a8b', 'C1002', 'B005', '2025-11-15', '2025-12-01', NULL, 0),         -- checked out, not due yet
+('7f0e1d2c-3b4a-4f5e-6d7c-8b9a0b1c2d3e', 'C1004', 'B004', '2025-07-10', '2025-07-30', '2025-07-29', 0), -- returned on time
+('b12a3c4d-5e6f-4a7b-8c9d-1e2f3d4c5b6a', 'C1005', 'B007', '2025-07-01', '2025-07-20', '2025-07-28', 0), -- returned late
+('c9d8e7f6-5a4b-3c2d-1e0f-9a8b7c6d5e4f', 'C1001', 'B008', '2025-09-10', '2025-09-25', NULL, 0),         -- not returned, overdue reminder
+('ada1b2c3-4d5e-6f7a-8b9c-0d1e2f3a4b5c', 'C1003', 'B009', '2025-08-05', '2025-08-25', '2025-08-24', 0), -- returned on time
+('ef1a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c', 'C1004', 'B010', '2025-09-05', '2025-09-20', NULL, 0);         -- not returned, overdue reminder

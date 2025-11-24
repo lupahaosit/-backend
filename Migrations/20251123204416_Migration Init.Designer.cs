@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BookmasterServer.Migrations
 {
     [DbContext(typeof(BookmasterServerContext))]
-    [Migration("20251121103530_Migration Init")]
+    [Migration("20251123204416_Migration Init")]
     partial class MigrationInit
     {
         /// <inheritdoc />

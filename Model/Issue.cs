@@ -54,6 +54,7 @@ namespace BookmasterServer.Model
 
         public bool IsOpen => ReturnDate == null;
 
-        public bool IsOverdue => DateTime.Compare(DateTime.Now, ReturnUntil) >= 0;
+        public bool IsOverdue => (DateTime.Compare(DateTime.Now, ReturnUntil) >= 0 && IsOpen) ||
+            ReturnDate != null && DateTime.Compare((DateTime)ReturnDate, ReturnUntil) >= 0 && !IsOpen;
     }
 }

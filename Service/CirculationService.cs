@@ -122,6 +122,7 @@ namespace BookmasterServer.Service
                 throw new AlreadyNotIssuedServiceException($"Выдача книги с идентификатором {issue.Id} уже закрыта");
 
             issue.ReturnUntil = issue.ReturnUntil.AddDays(14);
+            issue.RenewCount++;
 
             var extendedIssue = await _issueRepository.UpdateIssue(issue);
 

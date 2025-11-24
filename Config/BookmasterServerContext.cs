@@ -1,29 +1,21 @@
 ﻿using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace BookmasterServer.Data
 {
     public class BookmasterServerContext : DbContext
     {
-        public BookmasterServerContext(DbContextOptions<BookmasterServerContext> options) : base(options) { }
+        public BookmasterServerContext(DbContextOptions<BookmasterServerContext> options) : base(options)
+        {
+            //Database.EnsureDeleted();
+            Database.EnsureCreated();
+            //Database.Migrate();
+        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            //modelBuilder.Entity<BookAuthor>().HasKey(bookAuthor => new { bookAuthor.BookKey, bookAuthor.AuthorKey });
-
-            //modelBuilder.Entity<Book>().Ignore(book => book.Authors);
-
-            //modelBuilder.Entity<Book>().HasMany(book => book.Authors).WithMany(author => author.Books).UsingEntity;
-
-            //modelBuilder.Entity<Book>().HasData(
-            //    new Book
-            //    {
-            //        Title = "Гамлет",
-            //        Description = "Классика мировой литературы"
-            //    }
-            //    );
         }
 
         public DbSet<Author> Authors { get; set; }

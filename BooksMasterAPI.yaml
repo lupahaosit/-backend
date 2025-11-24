@@ -1,0 +1,749 @@
+openapi: 3.0.3
+info:
+  title: Library API
+  version: "1.0.0"
+  description: >
+    API библиотеки: поиск книг, данные по авторам и читателям, выдачи/возвраты, отчёты.
+servers:
+  - url: http://localhost:8080
+    description: Local
+
+tags:
+  - name: Books
+  - name: Authors
+  - name: Customers
+  - name: Issues
+  - name: Reports
+  - name: Auth
+
+paths:
+
+  /api/books:
+    get:
+      tags: [Books]
+      summary: Поиск книг по критериям с пагинацией
+      parameters:
+        - in: query
+          name: title
+          schema: { type: string, default: "" }
+          description: Фильтр по названию (contains, регистр не важен — как реализовано на бэке)
+        - in: query
+          name: author
+          schema: { type: string, default: "" }
+          description: Фильтр по имени автора
+        - in: query
+          name: subject
+          schema: { type: string, default: "" }
+          description: Фильтр по предмету/ж жанру
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1, default: 1 }
+          description: Номер страницы (1-based)
+      responses:
+        "200":
+          description: Список книг и метаданные пагинации
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BooksSearchResponse'
+              examples:
+                sample:
+                  value:
+                    page: 1
+                    totalPages: 1
+                    totalBooks: 2
+                    books:
+                      - id: 2
+                        title: "Three Men in a Boat"
+                        authors:
+                          - { id: 1, name: "Jerome K. Jerome" }
+                          - { id: 2, name: "John Doe" }
+                      - id: 3
+                        title: "Life on the Mississippi"
+                        authors:
+                          - { id: 5, name: "Mark Twain" }
+        "400":
+          description: Некорректные параметры
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/books/{id}:
+    get:
+      tags: [Books]
+      summary: Получить полные данные о книге
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Полная информация
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookDetail' }
+              examples:
+                sample:
+                  value:
+                    id: 2
+                    title: "Three Men in a Boat"
+                    subtitle: null
+                    firstPublishDate: "1889"
+                    description: "A humorous account of a boating holiday on the Thames."
+                    authors:
+                      - { id: 1, name: "Jerome K. Jerome" }
+                      - { id: 2, name: "John Doe" }
+                    subjects: ["Classic", "Humor"]
+        "404":
+          description: Книга не найдена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/books/{id}/covers:
+    get:
+      tags: [Books]
+      summary: Получить все обложки книги
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Массив URL обложек
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoverUrls'
+              examples:
+                sample:
+                  value:
+                    - "http://localhost:8080/media/books/2/boaty_1.jpg"
+                    - "http://localhost:8080/media/books/2/boaty_2.jpg"
+        "404":
+          description: Книга не найдена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/books/{bookId}/authors:
+    get:
+      tags: [Authors]
+      summary: Авторы конкретной книги (по numeric bookId)
+      parameters:
+        - in: path
+          name: bookId
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Список авторов
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AuthorDetailed' }
+              examples:
+                sample:
+                  value:
+                    - id: 1
+                      name: "Jerome K. Jerome"
+                      birthDate: "1859-05-02"
+                      deathDate: "1927-06-14"
+                      bio: "Пупупу"
+                      wikipedia: "https://en.wikipedia.org/wiki/Jerome_K._Jerome"
+                    - id: 2
+                      name: "John Doe"
+                      birthDate: null
+                      deathDate: null
+                      bio: "null"
+                      wikipedia: null
+        "404":
+          description: Книга не найдена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/auth:
+    post:
+      tags: [Auth]
+      summary: Авторизация библиотекаря
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AuthRequest' }
+            examples:
+              sample:
+                value: { username: "admin", password: "admin123" }
+      responses:
+        "200":
+          description: Результат авторизации
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+              examples:
+                ok:
+                  value: { success: true }
+        "401":
+          description: Неверные учетные данные
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+
+  /api/customers:
+    get:
+      tags: [Customers]
+      summary: Поиск клиентов по критериям
+      description: При id="" и name="" возвращается полный список.
+      parameters:
+        - in: query
+          name: id
+          schema: { type: string, default: "" }
+          description: Идентификатор клиента (например, C1005)
+        - in: query
+          name: name
+          schema: { type: string, default: "" }
+          description: Имя/фамилия клиента
+      responses:
+        "200":
+          description: Массив клиентов
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Customer' }
+              examples:
+                sample:
+                  value:
+                    - id: "C1005"
+                      name: "Kenneth Wright"
+                      address: "4070 Viverра. Avenue"
+                      zip: "72604"
+                      city: "Lac-Serent"
+                      phone: "202-555-0147"
+                      email: "kwright@gmail.com"
+
+    post:
+      tags: [Customers]
+      summary: Создать нового клиента
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CustomerCreateRequest' }
+      responses:
+        "201":
+          description: Создан клиент
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        "400":
+          description: Некорректные данные
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/customers/{customerId}:
+    get:
+      tags: [Customers]
+      summary: Данные клиента для редактирования
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Данные клиента
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+              examples:
+                sample:
+                  value:
+                    id: "C1005"
+                    name: "Kenneth Wright"
+                    address: "4070 Viverра. Avenue"
+                    zip: "72604"
+                    city: "Lac-Serent"
+                    phone: "202-555-0147"
+                    email: "kwright@gmail.com"
+        "404":
+          description: Клиент не найден
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+    put:
+      tags: [Customers]
+      summary: Обновить данные клиента
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CustomerUpdateRequest' }
+      responses:
+        "200":
+          description: Обновлённые данные клиента
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        "400":
+          description: Некорректные данные
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        "404":
+          description: Клиент не найден
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/customers/{customerId}/issues/current:
+    get:
+      tags: [Issues]
+      summary: Текущие взятые книги по читателю
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Текущие выдачи
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/IssueCurrentItem' }
+              examples:
+                sample:
+                  value:
+                    - bookId: "OL262758W"
+                      issueId: "..."
+                      title: "The Hobbit"
+                      dateOfIssue: "2025-10-01"
+                      returnUntil: "2025-10-22"
+                      isLate: true
+                      renewCount: 0
+                    - bookId: "OL13716955W"
+                      issueId: "..."
+                      title: "Harry Potter and the Order of the Phoenix"
+                      dateOfIssue: "2025-10-02"
+                      returnUntil: "2025-10-23"
+                      isLate: true
+                      renewCount: 1
+
+  /api/customers/{customerId}/issues/history:
+    get:
+      tags: [Issues]
+      summary: История взятых книг читателем
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Исторические выдачи
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/IssueHistoryItem' }
+              examples:
+                sample:
+                  value:
+                    - customer: "Grace Bridges"
+                      dateOfIssue: "2025-05-26"
+                      returnDate: "2025-06-16"
+                      isLate: true
+                    - customer: "Bianca Mendoza"
+                      dateOfIssue: "2025-03-25"
+                      returnDate: "2025-04-09"
+                      isLate: true
+
+  /api/customers/{customerId}/issues/check:
+    get:
+      tags: [Issues]
+      summary: Проверить, взята ли книга читателем
+      parameters:
+        - in: path
+          name: customerId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: bookId
+          required: true
+          schema: { type: string }
+          description: ID книги в формате типа OL262758W
+      responses:
+        "200":
+          description: Флаг выдачи
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/IsIssuedResponse' }
+              examples:
+                sample:
+                  value: { isIssued: true }
+        "404":
+          description: Клиент или книга не найдены
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/issues/issue:
+    post:
+      tags: [Issues]
+      summary: Выдать книгу читателю
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IssueCreateRequest' }
+            examples:
+              sample:
+                value: { customerId: "C1006", bookId: "OL262758W" }
+      responses:
+        "200":
+          description: Успешная выдача (детали зависят от реализации)
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          description: Невозможно выдать
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/issues/return:
+    post:
+      tags: [Issues]
+      summary: Вернуть книгу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IssueReturnRequest' }
+            examples:
+              sample:
+                value: { customerId: "C1006", bookId: "OL262758W" }
+      responses:
+        "200":
+          description: Успешный возврат
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          description: Ошибка возврата
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/issues/renew:
+    post:
+      tags: [Issues]
+      summary: Продлить возврат
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IssueRenewRequest' }
+            examples:
+              sample:
+                value: { issueId: "..." }
+      responses:
+        "200":
+          description: Успешное продление
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "400":
+          description: Ошибка продления
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/reports/reminders:
+    get:
+      tags: [Reports]
+      summary: Все просроченные книги (напоминания)
+      responses:
+        "200":
+          description: Массив напоминаний
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ReminderItem' }
+              examples:
+                sample:
+                  value:
+                    - title: "Moby Dick or The White Whale"
+                      customer: "Jasper Sweet"
+                      dateOfIssue: "2025-10-01"
+                      returnUntil: "2025-10-21"
+                    - title: "The Da Vinci Code"
+                      customer: "Bianca Mendoza"
+                      dateOfIssue: "2025-09-25"
+                      returnUntil: "2025-10-10"
+
+  /api/reports/books/{bookId}/history:
+    get:
+      tags: [Reports]
+      summary: История книги за всё время (по внешнему bookId формата OL…)
+      parameters:
+        - in: path
+          name: bookId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: История выдач книги
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/BookHistoryItem' }
+              examples:
+                sample:
+                  value:
+                    - customer: "Grace Bridges"
+                      dateOfIssue: "2025-05-26"
+                      returnDate: "2025-06-16"
+                      isLate: true
+                    - customer: "Bianca Mendoza"
+                      dateOfIssue: "2025-03-25"
+                      returnDate: "2025-04-09"
+                      isLate: true
+        "404":
+          description: Книга не найдена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+components:
+  schemas:
+
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+      required: [message]
+
+    Author:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+      required: [id, name]
+
+    AuthorDetailed:
+      allOf:
+        - $ref: '#/components/schemas/Author'
+        - type: object
+          properties:
+            birthDate:
+              type: string
+              nullable: true
+              description: YYYY-MM-DD
+            deathDate:
+              type: string
+              nullable: true
+              description: YYYY-MM-DD
+            bio:
+              type: string
+              nullable: true
+            wikipedia:
+              type: string
+              nullable: true
+          required: [birthDate, deathDate, bio, wikipedia]
+
+    BookSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        authors:
+          type: array
+          items: { $ref: '#/components/schemas/Author' }
+      required: [id, title, authors]
+
+    BookDetail:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        subtitle:
+          type: string
+          nullable: true
+        firstPublishDate:
+          type: string
+          description: Год или дата (как в источнике)
+        description: { type: string }
+        authors:
+          type: array
+          items: { $ref: '#/components/schemas/Author' }
+        subjects:
+          type: array
+          items: { type: string }
+      required: [id, title, firstPublishDate, description, authors, subjects]
+
+    BooksSearchResponse:
+      type: object
+      properties:
+        page: { type: integer, minimum: 1 }
+        totalPages: { type: integer, minimum: 0 }
+        totalBooks: { type: integer, minimum: 0 }
+        books:
+          type: array
+          items: { $ref: '#/components/schemas/BookSummary' }
+      required: [page, totalPages, totalBooks, books]
+
+    CoverUrls:
+      type: array
+      items:
+        type: string
+        format: uri
+
+    Customer:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { type: string }
+        zip: { type: string }
+        city: { type: string }
+        phone: { type: string }
+        email: { type: string, format: email }
+      required: [id, name, address, zip, city, phone, email]
+
+    CustomerCreateRequest:
+      type: object
+      properties:
+        name: { type: string }
+        address: { type: string }
+        zip: { type: string }
+        city: { type: string }
+        phone: { type: string }
+        email: { type: string, format: email }
+      required: [name, address, zip, city, phone, email]
+
+    CustomerUpdateRequest:
+      type: object
+      properties:
+        name: { type: string }
+        address: { type: string }
+        zip: { type: string }
+        city: { type: string }
+        phone: { type: string }
+        email: { type: string, format: email }
+      required: [name, address, zip, city, phone, email]
+
+    IssueCurrentItem:
+      type: object
+      properties:
+        bookId: { type: string }
+        issueId: { type: string }
+        title: { type: string }
+        dateOfIssue: { type: string, description: YYYY-MM-DD }
+        returnUntil: { type: string, description: YYYY-MM-DD }
+        isLate: { type: boolean }
+        renewCount: { type: integer, minimum: 0 }
+      required: [bookId, issueId, title, dateOfIssue, returnUntil, isLate, renewCount]
+
+    IssueHistoryItem:
+      type: object
+      properties:
+        bookId:
+          type: string
+          nullable: true
+          description: Может отсутствовать в примерах истории по клиенту
+        title:
+          type: string
+          nullable: true
+        dateOfIssue: { type: string, description: YYYY-MM-DD }
+        returnDate:
+          type: string
+          nullable: true
+          description: YYYY-MM-DD
+        isLate: { type: boolean }
+        customer:
+          type: string
+          nullable: true
+          description: Заполняется в истории книги
+      required: [dateOfIssue, isLate]
+
+    IsIssuedResponse:
+      type: object
+      properties:
+        isIssued: { type: boolean }
+      required: [isIssued]
+
+    IssueCreateRequest:
+      type: object
+      properties:
+        customerId: { type: string }
+        bookId: { type: string }
+      required: [customerId, bookId]
+
+    IssueReturnRequest:
+      type: object
+      properties:
+        customerId: { type: string }
+        bookId: { type: string }
+      required: [customerId, bookId]
+
+    IssueRenewRequest:
+      type: object
+      properties:
+        issueId: { type: string }
+      required: [issueId]
+
+    ReminderItem:
+      type: object
+      properties:
+        title: { type: string }
+        customer: { type: string }
+        dateOfIssue: { type: string, description: YYYY-MM-DD }
+        returnUntil: { type: string, description: YYYY-MM-DD }
+      required: [title, customer, dateOfIssue, returnUntil]
+
+    BookHistoryItem:
+      type: object
+      properties:
+        customer: { type: string }
+        dateOfIssue: { type: string, description: YYYY-MM-DD }
+        returnDate:
+          type: string
+          nullable: true
+          description: YYYY-MM-DD
+        isLate: { type: boolean }
+      required: [customer, dateOfIssue, isLate]
+
+    AuthRequest:
+      type: object
+      properties:
+        username: { type: string }
+        password: { type: string, format: password }
+      required: [username, password]
+
+    AuthResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+      required: [success]

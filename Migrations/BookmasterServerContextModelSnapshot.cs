@@ -34,7 +34,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasIndex("BooksId");
 
-                    b.ToTable("AuthorBook", (string)null);
+                    b.ToTable("AuthorBook");
                 });
 
             modelBuilder.Entity("BookBookSubject", b =>
@@ -49,7 +49,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasIndex("BooksId");
 
-                    b.ToTable("BookBookSubject", (string)null);
+                    b.ToTable("BookBookSubject");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.Author", b =>
@@ -85,7 +85,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Author", (string)null);
+                    b.ToTable("Author");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.Book", b =>
@@ -117,7 +117,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Book", (string)null);
+                    b.ToTable("Book");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.BookCover", b =>
@@ -140,7 +140,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasIndex("BookId");
 
-                    b.ToTable("BookCover", (string)null);
+                    b.ToTable("BookCover");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.BookSubject", b =>
@@ -157,7 +157,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("BookSubject", (string)null);
+                    b.ToTable("BookSubject");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.Customer", b =>
@@ -202,7 +202,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Customer", (string)null);
+                    b.ToTable("Customer");
                 });
 
             modelBuilder.Entity("BookmasterServer.Model.Issue", b =>
@@ -244,7 +244,7 @@ namespace BookmasterServer.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("Issue", (string)null);
+                    b.ToTable("Issue");
                 });
 
             modelBuilder.Entity("AuthorBook", b =>
