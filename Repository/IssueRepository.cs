@@ -6,9 +6,9 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace BookmasterServer.Repository
 {
-    public class IssueRepository(BookmasterServerContext bookmasterServerContext) : IIssueRepository
+    public class IssueRepository(BookmasterServerSQLDBContext bookmasterServerContext) : IIssueRepository
     {
-        private readonly BookmasterServerContext _bookmasterServerContext = bookmasterServerContext;
+        private readonly BookmasterServerSQLDBContext _bookmasterServerContext = bookmasterServerContext;
 
         public async Task<IQueryable<Issue>> GetIssuesByFilter(IssueFilter issueFilter)
         {

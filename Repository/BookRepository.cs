@@ -3,17 +3,17 @@ using BookmasterServer.Filter;
 using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace BookmasterServer.Repository
 {
-    public class BookRepository(BookmasterServerContext bookmasterServerContext) : IBookRepository
+    public class BookRepository(BookmasterServerSQLDBContext bookmasterServerContext) : IBookRepository
     {
-        private readonly BookmasterServerContext _bookmasterServerContext = bookmasterServerContext;
+
+        private readonly BookmasterServerSQLDBContext _bookmasterServerContext = bookmasterServerContext;
 
         public async Task<IQueryable<Book>> GetBooksByFilter(BookFilter bookFilter, int pageSize, int page)
         {
             var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable();
-
+            
             if (!string.IsNullOrWhiteSpace(bookFilter.title))
                 books = books.Where(book => book.Title.Contains(bookFilter.title));
 
@@ -30,7 +30,9 @@ namespace BookmasterServer.Repository
 
         public async Task<Book?> GetBookById(string id)
         {
+
             var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable();
+
 
             var book = await books.FirstOrDefaultAsync(book => book.Id == id);
 
@@ -39,8 +41,9 @@ namespace BookmasterServer.Repository
 
         public async Task<IQueryable<BookCover>> GetCoversByBookId(string id)
         {
-            var bookCovers = _bookmasterServerContext.BookCovers.AsQueryable();
 
+            var bookCovers = _bookmasterServerContext.BookCovers.AsQueryable();
+            
             bookCovers = bookCovers.Where(bookCover => bookCover.BookId == id);
 
             return bookCovers;

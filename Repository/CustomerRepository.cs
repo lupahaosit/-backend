@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookmasterServer.Repository
 {
-    public class CustomerRepository(BookmasterServerContext bookmasterServerContext) : ICustomerRepository
+    public class CustomerRepository(BookmasterServerSQLDBContext bookmasterServerContext) : ICustomerRepository
     {
-        private readonly BookmasterServerContext _bookmasterServerContext = bookmasterServerContext;
+        private readonly BookmasterServerSQLDBContext _bookmasterServerContext = bookmasterServerContext;
 
         public async Task<IQueryable<Customer>> GetCustomersByFilter(CustomerFilter customerFilter)
         {

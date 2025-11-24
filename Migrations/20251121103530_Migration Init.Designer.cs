@@ -11,12 +11,13 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BookmasterServer.Migrations
 {
-    [DbContext(typeof(BookmasterServerContext))]
-    [Migration("20251121103530_Migration Init")]
-    partial class MigrationInit
+
+    [DbContext(typeof(BookmasterServerSQLDBContext))]
+    [Migration("20251118191155_Migration 11")]
+    partial class Migration11
     {
         /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder

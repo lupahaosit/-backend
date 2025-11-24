@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BookmasterServer.Migrations
 {
-    [DbContext(typeof(BookmasterServerContext))]
+    [DbContext(typeof(BookmasterServerSQLDBContext))]
     partial class BookmasterServerContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -245,6 +245,39 @@ namespace BookmasterServer.Migrations
                     b.HasIndex("CustomerId");
 
                     b.ToTable("Issue", (string)null);
+                });
+
+            modelBuilder.Entity("BookmasterServer.Models.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("UserId");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("User", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-7890-1234-567890abcdef"),
+                            Email = "admin@bk.ru",
+                            PasswordHash = "Ilv+ynQO4AC+yU5Jo046Wz7QbhPdRGLnWfTXnH0voMg=",
+                            Username = "admin"
+                        });
                 });
 
             modelBuilder.Entity("AuthorBook", b =>

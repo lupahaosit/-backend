@@ -1,16 +1,36 @@
-﻿using BookmasterServer.Model;
+using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
+
+using BookmasterServer.Data.Configuration;
+using Microsoft.EntityFrameworkCore;
+using BookmasterServer.Services;
+using BookmasterServer.Models;
 
 namespace BookmasterServer.Data
 {
-    public class BookmasterServerContext : DbContext
+    public class BookmasterServerSQLDBContext : DbContext
     {
-        public BookmasterServerContext(DbContextOptions<BookmasterServerContext> options) : base(options) { }
-
+        private readonly IConfiguration _configuration;
+        private readonly IPasswordHasher _passwordHasher;
+        
+        public BookmasterServerSQLDBContext(IConfiguration configuration, IPasswordHasher passwordHasher)
+        {
+            _configuration = configuration;
+            _passwordHasher = passwordHasher;
+        }
+        
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseSqlServer(_configuration.GetConnectionString("DefaultConnection"))
+                .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddConsole()))
+                .EnableSensitiveDataLogging();;   
+        }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
+        
+            modelBuilder.ApplyConfiguration(new UserConfiguration(_passwordHasher));
+            
             //modelBuilder.Entity<BookAuthor>().HasKey(bookAuthor => new { bookAuthor.BookKey, bookAuthor.AuthorKey });
 
             //modelBuilder.Entity<Book>().Ignore(book => book.Authors);
@@ -28,7 +48,9 @@ namespace BookmasterServer.Data
 
         public DbSet<Author> Authors { get; set; }
         public DbSet<Book> Books { get; set; }
-
+        
+        public DbSet<User> Users { get; set; }
+        
         public DbSet<BookCover> BookCovers { get; set; }
 
         public DbSet<BookSubject> BookSubjects { get; set; }
