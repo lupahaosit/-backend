@@ -1,6 +1,7 @@
 using BookmasterServer.Config;
 using BookmasterServer.DTO.Response;
 using BookmasterServer.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookmasterServer.Controller
@@ -12,6 +13,7 @@ namespace BookmasterServer.Controller
         private readonly IReportsService _reportsService = reportsService;
 
         [HttpGet("reminders")]
+        [Authorize]
         public async Task<ActionResult<List<ReminderItem>>> GetReminders()
         {
             var reminders = await _reportsService.GetReminders(DateTime.Today);
@@ -20,6 +22,7 @@ namespace BookmasterServer.Controller
         }
 
         [HttpGet("books/{bookId}/history")]
+        [Authorize]
         public async Task<ActionResult<List<BookHistoryItem>>> GetBookHistory([FromRoute] string bookId)
         {
             try

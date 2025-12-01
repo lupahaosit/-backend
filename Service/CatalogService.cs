@@ -50,7 +50,9 @@ namespace BookmasterServer.Service
         {
             var bookCovers = await _bookRepository.GetCoversByBookId(id);
 
-            var bookCoversPaths = bookCovers.Select(bookCover => bookCover.GetFilePath);
+            //var bookCoversPaths = bookCovers.Select(bookCover => bookCover.GetFilePath);
+
+            var bookCoversPaths = bookCovers.Select(r => r.FileName);
 
             return await bookCoversPaths.ToListAsync();
         }

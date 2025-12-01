@@ -9,9 +9,13 @@ namespace BookmasterServer.Repository
 
         public Task<Issue?> GetIssueById(string id);
 
+        public Task<Issue?> GetOpenedIssueByBookId(string bookId);
+
         public Task<Issue?> GetOpenedIssueByCustomerAndBookId(string bookId, string customerId);
 
-        public Task<bool> BookIsIssuedByCustomer(string bookId, string customerId = "");
+        //public Task<bool> BookIsIssuedByCustomer(string bookId);
+
+        //public Task<bool> BookIsIssuedByCustomer(string bookId, string customerId="");
 
         public Task<Issue> AddIssue(Issue issue);
 

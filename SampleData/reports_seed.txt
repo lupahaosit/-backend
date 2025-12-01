@@ -58,10 +58,10 @@ INSERT INTO Bookmaster.dbo.Book (Id, Title, Subtitle, FirstPublishDate, Descript
 
 -- Обложки (2 примера, файлы должны лежать в /staticdata/media/books/{BookId}/)
 INSERT INTO Bookmaster.dbo.BookCover (Id, FileName, BookId) VALUES
-('COV001', 'b001_cover.jpg', 'B001'),
-('COV002', 'b002_cover.jpg', 'B002'),
-('COV003', 'b004_cover.jpg', 'B004'),
-('COV004', 'b004_cover_2.jpg', 'B004');
+('COV001', 'https://covers.openlibrary.org/b/id/10787655-L.jpg', 'B001'),
+('COV002', 'https://covers.openlibrary.org/b/id/12748129-L.jpg', 'B002'),
+('COV003', 'https://covers.openlibrary.org/b/id/14656453-L.jpg', 'B004'),
+('COV004', 'https://covers.openlibrary.org/b/id/15121300-L.jpg', 'B004');
 
 -- Связи книга-автор (AuthorBook)
 INSERT INTO Bookmaster.dbo.AuthorBook (AuthorsId, BooksId) VALUES

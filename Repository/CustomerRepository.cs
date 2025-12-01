@@ -14,7 +14,7 @@ namespace BookmasterServer.Repository
             var customers = _bookmasterServerContext.Customers.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(customerFilter.id))
-                customers = customers.Where(customer => customer.Id == customerFilter.id);
+                customers = customers.Where(customer => customer.Id.Contains(customerFilter.id));
 
             if (!string.IsNullOrWhiteSpace(customerFilter.name))
                 customers = customers.Where(customer => customer.Name.Contains(customerFilter.name));
