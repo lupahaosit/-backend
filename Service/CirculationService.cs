@@ -30,6 +30,8 @@ namespace BookmasterServer.Service
 
             var customerCurrentIssues = await _issueRepository.GetIssuesByFilter(issueFilter);
 
+            customerCurrentIssues = customerCurrentIssues.OrderBy(issue => issue.ReturnUntil);
+
             var currentIssuesResponse = await customerCurrentIssues.Select(issue => new CurrentIssuesResponse(issue)).ToListAsync();
 
             return currentIssuesResponse;
@@ -43,6 +45,8 @@ namespace BookmasterServer.Service
 
             var customersIssuesHistory = await _issueRepository.GetIssuesByFilter(issueFilter);
 
+            customersIssuesHistory = customersIssuesHistory.OrderByDescending(issue => issue.ReturnDate);
+
             var issuesHistoryResponse = await customersIssuesHistory.Select(issue => new IssuesHistoryResponse(issue)).ToListAsync();
 
             return issuesHistoryResponse;
@@ -53,9 +57,15 @@ namespace BookmasterServer.Service
             await _catalogService.GetBookById(bookId);
             await _customerService.GetCustomerById(customerId);
 
-            var bookIsIssuedByCustomer = await _issueRepository.BookIsIssuedByCustomer(bookId, customerId);
+            //var bookIsIssuedByCustomer = await _issueRepository.BookIsIssuedByCustomer(bookId, customerId);
 
-            var isIssuedResponse = new IsIssuedResponse(bookIsIssuedByCustomer);
+            var issue = await _issueRepository.GetOpenedIssueByBookId(bookId);
+
+            var isIssued = (issue != null);
+
+            var byCustomer = (isIssued && issue?.CustomerId == customerId);
+
+            var isIssuedResponse = new IsIssuedResponse(isIssued, byCustomer);
 
             return isIssuedResponse;
         }
@@ -72,8 +82,17 @@ namespace BookmasterServer.Service
 
             var book = await _bookRepository.GetBookById(issueRequest.bookId) ?? throw new NotFoundServiceException($"Книга с идентификатором {issueRequest.bookId} не найдена");
 
-            if (await _issueRepository.BookIsIssuedByCustomer(issueRequest.bookId))
+            if (await _issueRepository.GetOpenedIssueByBookId(issueRequest.bookId) != null)
                 throw new AlreadyIssuedServiceException($"Книга с идентификатором {issueRequest.bookId} уже выдана");
+
+            await _customerService.GetCustomerById(issueRequest.customerId);
+
+            var issueFilter = new IssueFilter(issueRequest.customerId, true);
+
+            var customerCurrentIssuesCount = await _issueRepository.GetIssuesByFilter(issueFilter).Result.CountAsync();
+
+            if (customerCurrentIssuesCount >= 5)
+                throw new ExceededLimitServiceException($"Превышен лимит: максимум 5 открытых выдач");
 
             var issue = new Issue
             {
@@ -82,7 +101,7 @@ namespace BookmasterServer.Service
                 Book = book,
                 BookId = book.Id,
                 DateOfIssue = DateTime.Now,
-                ReturnUntil = DateTime.Now.AddMonths(1),
+                ReturnUntil = DateTime.Now.AddDays(21),
             };
 
             var createdIssue = await _issueRepository.AddIssue(issue);
@@ -102,7 +121,7 @@ namespace BookmasterServer.Service
             await _catalogService.GetBookById(issueRequest.bookId);
             await _customerService.GetCustomerById(issueRequest.customerId);
 
-            if (!await _issueRepository.BookIsIssuedByCustomer(issueRequest.bookId))
+            if (await _issueRepository.GetOpenedIssueByBookId(issueRequest.bookId) == null)
                 throw new NotIssuedServiceException($"Книга с идентификатором {issueRequest.bookId} ещё не выдана");
 
             var issue = await _issueRepository.GetOpenedIssueByCustomerAndBookId(issueRequest.bookId, issueRequest.customerId) ?? throw new IssuedByAnotherCustomerServiceException($"Книга с идентификатором {issueRequest.bookId} выдана другому клиенту");
@@ -121,7 +140,11 @@ namespace BookmasterServer.Service
             if (issue.ReturnDate != null)
                 throw new AlreadyNotIssuedServiceException($"Выдача книги с идентификатором {issue.Id} уже закрыта");
 
-            issue.ReturnUntil = issue.ReturnUntil.AddDays(14);
+            if (issue.RenewCount >= 1)
+                throw new ExceededLimitServiceException($"Превышен лимит: максимум 1 продление выдачи");
+
+            issue.ReturnUntil = issue.ReturnUntil.AddDays(7);
+            issue.RenewCount++;
 
             var extendedIssue = await _issueRepository.UpdateIssue(issue);
 

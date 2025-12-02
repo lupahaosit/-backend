@@ -73,7 +73,9 @@ namespace BookmasterServer.Controller
 
                 var bookCoversPaths = await _catalogService.GetCoversByBookId(id);
 
-                var bookCoversUrls = bookCoversPaths.Select(path => $"https://{Request.Host}{path}");
+                //var bookCoversUrls = bookCoversPaths.Select(path => $"http://{Request.Host}{path}");
+
+                var bookCoversUrls = bookCoversPaths;
 
                 return Ok(bookCoversUrls); // Список URL обложек
             }

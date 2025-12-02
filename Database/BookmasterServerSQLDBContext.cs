@@ -1,5 +1,6 @@
 using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 using BookmasterServer.Data.Configuration;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,9 @@ namespace BookmasterServer.Data
         
         public BookmasterServerSQLDBContext(IConfiguration configuration, IPasswordHasher passwordHasher)
         {
+            //Database.EnsureDeleted();
+            Database.EnsureCreated();
+            //Database.Migrate();
             _configuration = configuration;
             _passwordHasher = passwordHasher;
         }
@@ -28,7 +32,7 @@ namespace BookmasterServer.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-        
+            
             modelBuilder.ApplyConfiguration(new UserConfiguration(_passwordHasher));
             
             //modelBuilder.Entity<BookAuthor>().HasKey(bookAuthor => new { bookAuthor.BookKey, bookAuthor.AuthorKey });
@@ -48,15 +52,11 @@ namespace BookmasterServer.Data
 
         public DbSet<Author> Authors { get; set; }
         public DbSet<Book> Books { get; set; }
-        
         public DbSet<User> Users { get; set; }
-        
         public DbSet<BookCover> BookCovers { get; set; }
 
         public DbSet<BookSubject> BookSubjects { get; set; }
-
         public DbSet<Customer> Customers { get; set; }
-
         public DbSet<Issue> Issues { get; set; }
     }
 }

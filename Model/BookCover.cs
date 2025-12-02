@@ -28,5 +28,5 @@ public class BookCover
     [JsonProperty("fileName")]
     public required string FileName { get; set; }
 
-    public string GetFilePath => $"/staticdata/media/books/{BookId}/{FileName}";
+    //public string GetFilePath => $"/wwwroot/media/books/{BookId}/{FileName}";
 }

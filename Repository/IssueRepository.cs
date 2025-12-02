@@ -14,12 +14,21 @@ namespace BookmasterServer.Repository
         {
             var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
 
-            issues = issues.Where(issue => issue.CustomerId == issueFilter.customerId);
+            if (!string.IsNullOrWhiteSpace(issueFilter.customerId))
+                issues = issues.Where(issue => issue.CustomerId == issueFilter.customerId);
 
-            if (issueFilter.isOpen)
-                issues = issues.Where(issue => issue.ReturnDate == null);
-            else
-                issues = issues.Where(issue => issue.ReturnDate != null);
+            if (!string.IsNullOrWhiteSpace(issueFilter.bookId))
+                issues = issues.Where(issue => issue.BookId == issueFilter.bookId);
+
+            if (issueFilter.isOpen.HasValue)
+            {
+                issues = issueFilter.isOpen.Value
+                    ? issues.Where(issue => issue.ReturnDate == null)
+                    : issues.Where(issue => issue.ReturnDate != null);
+            }
+
+            if (issueFilter.returnUntilBefore.HasValue)
+                issues = issues.Where(issue => issue.ReturnUntil.Date < issueFilter.returnUntilBefore.Value.Date);
 
             return issues;
         }
@@ -29,6 +38,16 @@ namespace BookmasterServer.Repository
             var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
 
             var issue = await issues.FirstOrDefaultAsync(issue => issue.Id == id);
+
+            return issue;
+        }
+        public async Task<Issue?> GetOpenedIssueByBookId(string bookId)
+        {
+            var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
+
+            var issuesMatch = issues.Where(issue => issue.BookId == bookId && issue.ReturnDate == null);
+
+            var issue = await issuesMatch.FirstOrDefaultAsync();
 
             return issue;
         }
@@ -42,34 +61,17 @@ namespace BookmasterServer.Repository
             return issue;
         }
 
-        public async Task<bool> BookIsIssuedByCustomer(string bookId)
-        {
-            var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
+        //public async Task<bool> BookIsIssuedByCustomer(string bookId)
+        //{
+        //    var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
 
-            var issue = await issues.FirstOrDefaultAsync(issue => issue.BookId == bookId && issue.ReturnDate == null);
+        //    var issue = await issues.FirstOrDefaultAsync(issue => issue.BookId == bookId && issue.ReturnDate == null);
 
-            if (issue == null)
-                return false;
+        //    if (issue == null)
+        //        return false;
 
-            return true;
-        }
-
-        public async Task<bool> BookIsIssuedByCustomer(string bookId, string customerId = "")
-        {
-            var issues = _bookmasterServerContext.Issues.Include(issue => issue.Book).Include(issue => issue.Customer).AsQueryable();
-
-            var issuesMatch = issues.Where(issue => issue.BookId == bookId && issue.ReturnDate == null);
-
-            if (!customerId.IsNullOrEmpty())
-                issuesMatch = issuesMatch.Where(issue => issue.CustomerId == customerId);
-
-            var issue = await issuesMatch.FirstOrDefaultAsync();
-
-            if (issue == null)
-                return false;
-
-            return true;
-        }
+        //    return true;
+        //}
 
         public async Task<Issue> AddIssue(Issue issue)
         {

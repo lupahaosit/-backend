@@ -12,6 +12,8 @@ namespace BookmasterServer.Config
 
     public sealed class NotIssuedServiceException(string message) : Exception(message) { }
 
+    public sealed class ExceededLimitServiceException(string message) : Exception(message) { }
+
     public sealed class ValidationServiceException : Exception
     {
         public string Parameter { get; init; } = string.Empty;

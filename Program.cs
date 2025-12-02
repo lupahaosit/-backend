@@ -59,8 +59,6 @@ builder.Services.AddScoped<IIssueRepository>(factory => new IssueRepository(fact
 
 builder.Services.AddDbContext<BookmasterServerSQLDBContext>();
 
-builder.Services.AddScoped<IBookRepository>(factory => new BookRepository(factory.GetService<BookmasterServerSQLDBContext>()));
-
 builder.Services.AddScoped<ICatalogService>(factory => new CatalogService(factory.GetService<IBookRepository>()));
 builder.Services.AddScoped<ICustomerService>(factory => new CustomerService(factory.GetService<ICustomerRepository>()));
 builder.Services.AddScoped<ICirculationService>(factory => new CirculationService(
@@ -68,6 +66,10 @@ builder.Services.AddScoped<ICirculationService>(factory => new CirculationServic
     factory.GetService<IBookRepository>(),
     factory.GetService<ICatalogService>(), 
     factory.GetService<ICustomerService>()
+   ));
+builder.Services.AddScoped<IReportsService>(factory => new ReportsService(
+    factory.GetService<IIssueRepository>(),
+    factory.GetService<IBookRepository>()
    ));
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -107,13 +109,6 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.UseStaticFiles();
-
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(
-            Path.Combine(builder.Environment.ContentRootPath, "StaticData")),
-    RequestPath = "/staticdata"
-});
 
 if (app.Environment.IsDevelopment())
 {

@@ -1,0 +1,14 @@
+services:
+  backend:
+    image: ${DOCKER_REGISTRY-}bookmasterserver
+    build: .
+    ports:
+      - "8080:8080"
+
+  database:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    environment:
+      SA_PASSWORD: "bookmaster_x7J9"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"

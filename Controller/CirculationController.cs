@@ -107,6 +107,10 @@ namespace BookmasterServer.Controller
                 ModelState.AddModelError("", exception.Message);
                 return BadRequest(ModelState);
             }
+            catch (ExceededLimitServiceException exception)
+            {
+                return Conflict(new ErrorResponse(exception.Message));
+            }
         }
 
         // Закрыть выдачу книги клиенту
@@ -165,6 +169,10 @@ namespace BookmasterServer.Controller
             {
                 ModelState.AddModelError("", exception.Message);
                 return BadRequest(ModelState);
+            }
+            catch (ExceededLimitServiceException exception)
+            {
+                return Conflict(new ErrorResponse(exception.Message));
             }
         }
     }
