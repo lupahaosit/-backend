@@ -1,11 +1,13 @@
 -- “естовые данные дл€ всех таблиц (SQL Server)
 
--- ѕор€док: очистка таблиц -> заполнение таблиц справочников -> заполнение таблиц св€зей -> заполнение таблиц выдач
+-- ѕор€док: очистка таблиц -> заполнение таблиц справочников -> заполнение таблиц св€зей -> заполнение таблиц выдач, выставок
 
 -- ќчистка (учитываем внешние ключи)
 DELETE FROM Bookmaster.dbo.AuthorBook;
 DELETE FROM Bookmaster.dbo.BookBookSubject;
 DELETE FROM Bookmaster.dbo.BookCover;
+DELETE FROM Bookmaster.dbo.BookExhibition;
+DELETE FROM Bookmaster.dbo.Exhibition;
 DELETE FROM Bookmaster.dbo.Issue;
 DELETE FROM Bookmaster.dbo.Book;
 DELETE FROM Bookmaster.dbo.Author;
@@ -117,3 +119,17 @@ INSERT INTO Bookmaster.dbo.Issue (Id, CustomerId, BookId, DateOfIssue, ReturnUnt
 ('b12a3c4d-5e6f-4a7b-8c9d-1e2f3d4c5b6a', 'C1003', 'B003', '2025-12-01', '2025-12-22', NULL, 0),				-- открыта, ещЄ не просрочена
 ('c9d8e7f6-5a4b-3c2d-1e0f-9a8b7c6d5e4f', 'C1001', 'B004', '2025-11-14', '2025-12-05', NULL, 0),				-- открыта, просрочена (reminder)
 ('ada1b2c3-4d5e-6f7a-8b9c-0d1e2f3a4b5c', 'C1001', 'B005', '2025-12-01', '2025-12-22', NULL, 0);				-- открыта, ещЄ не просрочена
+
+-- ¬ыставки
+INSERT INTO Bookmaster.dbo.Exhibition (Id, Name) VALUES
+('ab4756c5-d89b-4c2f-8d3c-87032d2dbe76', 'Russian literature'),
+('dcd720be-3d9c-4de4-b532-19dd63642ba0', 'Best fantasy literature');
+
+-- —в€зи книга-выставка (BookExhibition)
+INSERT INTO Bookmaster.dbo.BookExhibition (BooksId, ExhibitionsId) VALUES
+('B001', 'ab4756c5-d89b-4c2f-8d3c-87032d2dbe76'),
+('B009', 'ab4756c5-d89b-4c2f-8d3c-87032d2dbe76'),
+('B010', 'ab4756c5-d89b-4c2f-8d3c-87032d2dbe76'),
+('B001', 'dcd720be-3d9c-4de4-b532-19dd63642ba0'),
+('B002', 'dcd720be-3d9c-4de4-b532-19dd63642ba0'),
+('B007', 'dcd720be-3d9c-4de4-b532-19dd63642ba0')

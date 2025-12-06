@@ -52,6 +52,21 @@ namespace BookmasterServer.Migrations
                     b.ToTable("BookBookSubject");
                 });
 
+            modelBuilder.Entity("BookExhibition", b =>
+                {
+                    b.Property<string>("BooksId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ExhibitionsId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("BooksId", "ExhibitionsId");
+
+                    b.HasIndex("ExhibitionsId");
+
+                    b.ToTable("BookExhibition");
+                });
+
             modelBuilder.Entity("BookmasterServer.Model.Author", b =>
                 {
                     b.Property<string>("Id")
@@ -205,6 +220,23 @@ namespace BookmasterServer.Migrations
                     b.ToTable("Customer");
                 });
 
+            modelBuilder.Entity("BookmasterServer.Model.Exhibition", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)")
+                        .HasColumnName("Id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("Name");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Exhibition");
+                });
+
             modelBuilder.Entity("BookmasterServer.Model.Issue", b =>
                 {
                     b.Property<string>("Id")
@@ -274,7 +306,7 @@ namespace BookmasterServer.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("2fd2736b-6d26-4924-acf6-77bbeece7500"),
+                            Id = new Guid("674b6f8e-9ac2-46af-9d40-c785088bf687"),
                             Email = "admin@bk.ru",
                             PasswordHash = "JAvlGPq9JyTdtvBO6x2llnRI1+gxwIyPqCKAn3THIKk=",
                             Username = "admin"
@@ -307,6 +339,21 @@ namespace BookmasterServer.Migrations
                     b.HasOne("BookmasterServer.Model.Book", null)
                         .WithMany()
                         .HasForeignKey("BooksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BookExhibition", b =>
+                {
+                    b.HasOne("BookmasterServer.Model.Book", null)
+                        .WithMany()
+                        .HasForeignKey("BooksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BookmasterServer.Model.Exhibition", null)
+                        .WithMany()
+                        .HasForeignKey("ExhibitionsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

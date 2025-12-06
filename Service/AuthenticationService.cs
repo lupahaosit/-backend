@@ -27,7 +27,7 @@ namespace BookmasterServer.Service
             if (isValidAccount)
             {
                 var token = _tokenProvider.GenerateToken(loginRequestDto);
-                return new LoginResponse(token, loginRequestDto.username);
+                return new LoginResponse(token, "librarian");
             }
 
             return null;

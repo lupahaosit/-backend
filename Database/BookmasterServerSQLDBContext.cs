@@ -69,5 +69,7 @@ namespace BookmasterServer.Database
         public DbSet<Customer> Customers { get; set; }
 
         public DbSet<Issue> Issues { get; set; }
+
+        public DbSet<Exhibition> Exhibitions { get; set; }
     }
 }

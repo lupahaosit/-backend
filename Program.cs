@@ -10,7 +10,6 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.Services.AddControllers();
 builder.Services.AddControllersWithViews()
     .AddNewtonsoftJson(options =>
     options.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore
@@ -19,7 +18,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSwaggerGen(options =>
 {
-    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Bookmaster API", Version = "v1" });
+    options.SwaggerDoc("v1.2", new OpenApiInfo { Title = "Bookmaster API", Version = "v1.2" });
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -52,6 +51,7 @@ builder.Services.AddDbContext<BookmasterServerSQLDBContext>();
 builder.Services.AddScoped<IBookRepository>(factory => new BookRepository(factory.GetService<BookmasterServerSQLDBContext>()));
 builder.Services.AddScoped<ICustomerRepository>(factory => new CustomerRepository(factory.GetService<BookmasterServerSQLDBContext>()));
 builder.Services.AddScoped<IIssueRepository>(factory => new IssueRepository(factory.GetService<BookmasterServerSQLDBContext>()));
+builder.Services.AddScoped<IExhibitionRepository>(factory => new ExhibitionRepository(factory.GetService<BookmasterServerSQLDBContext>()));
 
 builder.Services.AddScoped<ICatalogService>(factory => new CatalogService(factory.GetService<IBookRepository>()));
 builder.Services.AddScoped<ICustomerService>(factory => new CustomerService(factory.GetService<ICustomerRepository>()));
@@ -65,6 +65,9 @@ builder.Services.AddScoped<IReportsService>(factory => new ReportsService(
     factory.GetService<IIssueRepository>(),
     factory.GetService<IBookRepository>()
    ));
+builder.Services.AddScoped<IExhibitionService>(factory => new ExhibitionService(
+    factory.GetService<IExhibitionRepository>(),
+    factory.GetService<IBookRepository>()));
 
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();

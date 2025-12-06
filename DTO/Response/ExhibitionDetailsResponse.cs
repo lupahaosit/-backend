@@ -1,0 +1,29 @@
+﻿using BookmasterServer.Model;
+using Newtonsoft.Json;
+
+
+namespace BookmasterServer.DTO.Response
+{
+    [Serializable]
+    public sealed class ExhibitionDetailsResponse(Exhibition exhibition)
+    {
+        public readonly string id = exhibition.Id;
+        public readonly string name = exhibition.Name;
+        [JsonProperty("books")]
+        public readonly List<BookCropped> booksCropped = exhibition.Books.Select(book => new BookCropped(book.Id, book.Title, book.Authors)).ToList();
+
+        public sealed class BookCropped(string id, string title, List<Author> authors)
+        {
+            public readonly string id = id;
+            public readonly string title = title;
+            [JsonProperty("authors")]
+            public readonly List<AuthorCropped> authorsCropped = authors.Select(author => new AuthorCropped(author.Id, author.Name)).ToList();
+
+            public sealed class AuthorCropped(string id, string name)
+            {
+                public readonly string id = id;
+                public readonly string name = name;
+            }
+        }
+    }
+}

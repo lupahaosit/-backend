@@ -79,13 +79,13 @@ namespace BookmasterServer.Controller
         // PUT /api/customers/{id}
         [HttpPut("{id}")]
         [Authorize]
-        public async Task<ActionResult<Customer>> Update(
+        public async Task<ActionResult<Customer>> UpdateCustomer(
             [FromRoute] string id,
-            [FromBody] UpdateCustomerRequest request)
+            [FromBody] UpdateCustomerRequest updateCustomerRequest)
         {
             try
             {
-                var updatedCustomer = await _customerService.UpdateCustomer(id, request);
+                var updatedCustomer = await _customerService.UpdateCustomer(id, updateCustomerRequest);
 
                 return Ok(updatedCustomer); // Данные клиента обновлены
             }

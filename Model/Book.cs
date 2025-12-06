@@ -39,6 +39,8 @@ namespace BookmasterServer.Model
 
         [JsonProperty("subjects")]
         public List<BookSubject> BookSubjects { get; set; } = [];
+
+        public List<Exhibition> Exhibitions { get; set; } = [];
     }
 }
 

@@ -30,9 +30,7 @@ namespace BookmasterServer.Repository
 
         public async Task<Book?> GetBookById(string id)
         {
-
             var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable();
-
 
             var book = await books.FirstOrDefaultAsync(book => book.Id == id);
 
@@ -41,7 +39,6 @@ namespace BookmasterServer.Repository
 
         public async Task<IQueryable<BookCover>> GetCoversByBookId(string id)
         {
-
             var bookCovers = _bookmasterServerContext.BookCovers.AsQueryable();
 
             bookCovers = bookCovers.Where(bookCover => bookCover.BookId == id);
