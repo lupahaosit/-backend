@@ -1,8 +1,7 @@
 ﻿using System.Security.Cryptography;
-using BookmasterServer.Services;
 using System.Text;
 
-namespace BookmasterServer.API.Persistence
+namespace BookmasterServer.Persistence
 {
     public class PasswordHasher : IPasswordHasher
     {

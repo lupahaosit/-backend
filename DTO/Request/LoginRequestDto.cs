@@ -1,7 +1,4 @@
-﻿using BookmasterServer.Models;
-using System.Drawing.Printing;
-
-namespace BookmasterServer.Controllers.Request
+﻿namespace BookmasterServer.DTO.Request
 {
 
     public class LoginRequestDto(string username, string password)

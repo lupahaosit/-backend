@@ -1,10 +1,10 @@
+using BookmasterServer.Config;
+using BookmasterServer.DTO.Filter;
 using BookmasterServer.DTO.Request;
 using BookmasterServer.Model;
-using BookmasterServer.Filter;
 using BookmasterServer.Repository;
 using Microsoft.EntityFrameworkCore;
 using System.Text.RegularExpressions;
-using BookmasterServer.Config;
 
 namespace BookmasterServer.Service
 {
@@ -74,7 +74,7 @@ namespace BookmasterServer.Service
         private static readonly Regex EmailRegex = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
         private static readonly Regex PhoneRegex = new(@"^[0-9+()\s-]{5,20}$");
 
-        private static void ValidateCustomerRequest(CustomerRequest customerRequest)
+        public void ValidateCustomerRequest(CustomerRequest customerRequest)
         {
             if (string.IsNullOrWhiteSpace(customerRequest.name))
                 throw new ValidationServiceException("Требуется ввести имя клиента", "name");

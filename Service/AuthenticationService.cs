@@ -1,9 +1,9 @@
-﻿using BookmasterServer.Controllers.Request;
-using BookmasterServer.Models.Interfaces;
-using BookmasterServer.Controllers.DTO;
+﻿using BookmasterServer.DTO.Request;
 using BookmasterServer.DTO.Response;
+using BookmasterServer.Persistence;
+using BookmasterServer.Repository;
 
-namespace BookmasterServer.Services
+namespace BookmasterServer.Service
 {
     public class AuthenticationService : IDisposable, IAuthenticationService
     {
@@ -19,17 +19,17 @@ namespace BookmasterServer.Services
 
         public void Dispose() { }
 
-        public async Task<LoginDto?> Login(LoginRequestDto loginRequestDto)
+        public async Task<LoginResponse?> Login(LoginRequestDto loginRequestDto)
         {
             var passwordHash = _passwordHasher.HashPassword(loginRequestDto.password);
             var isValidAccount = await _credentialRepository.IsValidAccount(loginRequestDto.username, passwordHash);
-            
+
             if (isValidAccount)
             {
-                var token =  _tokenProvider.GenerateToken(loginRequestDto);
-                return new LoginDto(token, loginRequestDto.username);
+                var token = _tokenProvider.GenerateToken(loginRequestDto);
+                return new LoginResponse(token, loginRequestDto.username);
             }
-            
+
             return null;
         }
     }

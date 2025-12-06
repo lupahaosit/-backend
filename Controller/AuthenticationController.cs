@@ -1,7 +1,7 @@
-﻿using BookmasterServer.Controllers.Request;
-using Microsoft.AspNetCore.Authorization;
+﻿using BookmasterServer.DTO.Request;
 using BookmasterServer.DTO.Response;
-using BookmasterServer.Services;
+using BookmasterServer.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookmasterServer.Controllers
@@ -17,17 +17,29 @@ namespace BookmasterServer.Controllers
         {
             _authenticationService = authenticationService;
         }
-        
+
         [HttpPost("login")]
-        public async Task<ActionResult<LoginDto>> Login([FromBody] LoginRequestDto loginRequestDto)
+        public async Task<ActionResult<LoginResponse>> Login([FromBody] LoginRequestDto loginRequestDto)
         {
-            if (string.IsNullOrWhiteSpace(loginRequestDto.username) || string.IsNullOrWhiteSpace(loginRequestDto.password))
-                return BadRequest("Некорректные учётные данные");
+            if (string.IsNullOrWhiteSpace(loginRequestDto.username))
+                ModelState.AddModelError("username", "Требуется ввести логин");
+
+            if (string.IsNullOrWhiteSpace(loginRequestDto.password))
+                ModelState.AddModelError("password", "Требуется ввести пароль");
+
+            if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("", "Некорректные учётные данные");
+                return BadRequest(ModelState);
+            }
 
             var authResult = await _authenticationService.Login(loginRequestDto);
-            
+
+            if (authResult == null)
+                return Unauthorized("Неверные учётные данные");
+
             Response.Cookies.Append(COOKIES_KEY_AUTH_TOKEN, authResult.token);
-            
+
             return authResult;
         }
 

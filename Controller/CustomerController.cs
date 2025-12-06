@@ -1,10 +1,10 @@
-using BookmasterServer.DTO.Response;
+using BookmasterServer.Config;
 using BookmasterServer.DTO.Request;
+using BookmasterServer.DTO.Response;
 using BookmasterServer.Model;
 using BookmasterServer.Service;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using BookmasterServer.Config;
 
 namespace BookmasterServer.Controller
 {

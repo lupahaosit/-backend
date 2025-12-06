@@ -1,12 +1,11 @@
-﻿using BookmasterServer.Controllers.Request;
-using BookmasterServer.Controllers.DTO;
+﻿using BookmasterServer.DTO.Request;
 using BookmasterServer.DTO.Response;
 
-namespace BookmasterServer.Services
+namespace BookmasterServer.Service
 {
     public interface IAuthenticationService
     {
-        public Task<LoginDto> Login(LoginRequestDto loginRequestDto);
-        
+        public Task<LoginResponse> Login(LoginRequestDto loginRequestDto);
+
     }
 }

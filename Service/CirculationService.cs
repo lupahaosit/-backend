@@ -1,14 +1,10 @@
+using BookmasterServer.Config;
+using BookmasterServer.DTO.Filter;
 using BookmasterServer.DTO.Request;
 using BookmasterServer.DTO.Response;
 using BookmasterServer.Model;
-using BookmasterServer.Filter;
 using BookmasterServer.Repository;
-using BookmasterServer.Config;
-using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
-using System.Net;
-using System.Text.RegularExpressions;
 
 namespace BookmasterServer.Service
 {
@@ -96,6 +92,7 @@ namespace BookmasterServer.Service
 
             var issue = new Issue
             {
+                Id = Guid.NewGuid().ToString(),
                 Customer = customer,
                 CustomerId = customer.Id,
                 Book = book,

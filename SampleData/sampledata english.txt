@@ -1,0 +1,119 @@
+-- Тестовые данные для всех таблиц (SQL Server)
+
+-- Порядок: очистка таблиц -> заполнение таблиц справочников -> заполнение таблиц связей -> заполнение таблиц выдач
+
+-- Очистка (учитываем внешние ключи)
+DELETE FROM Bookmaster.dbo.AuthorBook;
+DELETE FROM Bookmaster.dbo.BookBookSubject;
+DELETE FROM Bookmaster.dbo.BookCover;
+DELETE FROM Bookmaster.dbo.Issue;
+DELETE FROM Bookmaster.dbo.Book;
+DELETE FROM Bookmaster.dbo.Author;
+DELETE FROM Bookmaster.dbo.BookSubject;
+DELETE FROM Bookmaster.dbo.Customer;
+
+-- Клиенты
+INSERT INTO Bookmaster.dbo.Customer (Id, Name, Address, Zip, City, Phone, Email) VALUES
+('C1001', 'Alexey Morozov', 'Tsentralnaya st., 10', '101000', 'Moscow', '79030000001', 'alexey@example.com'),
+('C1002', 'Maria Orlova', 'Prospect Mira, 25', '190000', 'St. Petersburg', NULL, NULL),
+('C1003', 'Dmitry Volkov', 'Lenin st., 5', '630000', 'Novosibirsk', '79030000003', 'dmitry@example.com'),
+('C1004', 'Anna Smirnova', 'Yuzhnaya st., 7', '350000', 'Krasnodar', '79030000004', 'anna@example.com');
+
+-- Авторы
+INSERT INTO Bookmaster.dbo.Author (Id, Name, BirthDate, DeathDate, Bio, Wikipedia) VALUES
+('A001', 'Arkady Strugatsky', '1925-08-28', '1991-10-12', 'Soviet writer, author of science fiction works. In collaboration with his brother Boris Strugatsky, he created many cult books, such as "Hard to Be a God" and "Roadside Picnic".', 'https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%B3%D0%B0%D1%86%D0%BA%D0%B8%D0%B9,_%D0%90%D1%80%D0%BA%D0%B0%D0%B4%D0%B8%D0%B9_%D0%9D%D0%B0%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87'),
+('A002', 'Boris Strugatsky', '1933-04-15', '2012-11-19', 'Soviet and Russian writer, best known for his collaboration with his brother Arkady. Together they created many recognized masterpieces of science fiction, including "The Land of the Crimson Clouds" and "Roadside Picnic".', 'https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%B3%D0%B0%D1%86%D0%BA%D0%B8%D0%B9,_%D0%91%D0%BE%D1%80%D0%B8%D1%81_%D0%9D%D0%B0%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87'),
+('A003', 'Herman Melville', NULL, NULL, 'American writer and poet, best known for his novel Moby-Dick. His works often explore themes of human struggle and existence.', 'https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BB%D0%B2%D0%B8%D0%BB%D0%BB,_%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD'),
+('A004', 'Dan Brown', '1964-06-22', NULL, NULL, NULL),
+('A005', 'Erich Maria Remarque', '1898-06-22', '1970-09-25', 'German writer, author of the novel "All Quiet on the Western Front," which became a symbol of anti-war protest and touched on deep human problems.', 'https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%BC%D0%B0%D1%80%D0%BA,_%D0%AD%D1%80%D0%B8%D1%85_%D0%9C%D0%B0%D1%80%D0%B8%D1%8F'),
+('A006', 'George Orwell', '1903-06-25', '1950-01-21', 'British writer and journalist, author of the famous dystopian novels 1984 and Animal Farm, which criticize totalitarian regimes and social problems.', 'https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%BE%D1%80%D0%B4%D0%B6_%D0%9E%D1%80%D1%83%D1%8D%D0%BB%D0%BB'),
+('A007', 'J.K. Rowling', '1965-07-31', NULL, 'British author best known for creating the Harry Potter series, which became a worldwide phenomenon and one of the best-selling book series in history.', 'https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D1%83%D0%BB%D0%B8%D0%BD%D0%B3,_%D0%94%D0%B6%D0%BE%D0%B0%D0%BD'),
+('A008', 'Frank Herbert', '1920-10-08', '1986-02-11', 'American writer, creator of the cult science fiction novel series "Dune," which explores issues of ecology, religion, and politics.', 'https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D1%80%D0%B1%D0%B5%D1%80%D1%82,_%D0%A4%D1%80%D1%8D%D0%BD%D0%BA'),
+('A009', 'Daniel Keyes', '1927-08-09', '2014-06-15', 'American writer, author of famous works such as "Flowers for Algernon," which explore themes of psychology and moral dilemmas.', 'https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%B7,_%D0%94%D1%8D%D0%BD%D0%B8%D0%B5%D0%BB'),
+('A010', 'Mikhail Bulgakov', '1891-05-15', '1940-03-10', 'Russian and Soviet writer and playwright, author of such works as "The Master and Margarita" and "Heart of a Dog," which remain among the most read and discussed in Russian literature.', 'https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%BB%D0%B3%D0%B0%D0%BA%D0%BE%D0%B2,_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%8C%D0%B5%D0%B2%D0%B8%D1%87'),
+('A011', 'Fyodor Dostoevsky', '1821-11-11', '1881-02-09', 'Russian writer, philosopher, and publicist, author of such works as Crime and Punishment and Brothers The Karamazovs, which explore deep moral and psychological issues.', 'https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9,_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B8%D1%87');
+
+-- Темы/жанры
+INSERT INTO Bookmaster.dbo.BookSubject (Id, Subject) VALUES
+('S001', 'Classics'),
+('S002', 'Sci-Fi'),
+('S003', 'Thriller'),
+('S004', 'Fantasy'),
+('S005', 'Dystopia'),
+('S006', 'Romance'),
+('S007', 'Science Fiction'),
+('S008', 'War Fiction'),
+('S009', 'Satire');
+
+-- Книги (10 штук)
+INSERT INTO Bookmaster.dbo.Book (Id, Title, Subtitle, FirstPublishDate, Description) VALUES
+('B001', 'Roadside Picnic', NULL, '1972', 'A science fiction novel by Arkady and Boris Strugatsky. It describes the mysterious "Zone"—a dangerous territory where anomalous phenomena occur, and people exploring it face moral and philosophical dilemmas. The book had a huge influence on Russian and world science fiction.'),
+('B002', 'Moby Dick', 'The White Whale', '1851', 'Herman Melville`s epic novel about Captain Ahab and his obsession with the white whale Moby Dick. The book touches on themes of nature, fate, and moral quests, as well as man`s conflict with the boundless ocean.'),
+('B003', 'The Da Vinci Code', NULL, NULL, 'Dan Brown`s bestselling detective thriller with with elements of mysticism, following the adventures of Robert Langdon as he attempts to unravel a mystery connected to the Last Supper and ancient secrets. The novel sparked interest in history and religion.'),
+('B004', 'Three Comrades', NULL, '1937', 'A novel by Erich Maria Remarque about three young people who survived World War I and their lives in 1920s Germany. The book explores themes of friendship, loss, and recovery after the war.'),
+('B005', '1984', NULL, '1949', 'A dystopian novel by George Orwell set in a totalitarian society where individual freedom is completely suppressed. The protagonist, Winston Smith, struggles with the system that controls people`s thoughts and behavior.'),
+('B006', 'Harry Potter and Philosopher`s Stone', NULL, '1997', 'The first book in J.K. Rowling`s series about the young wizard Harry Potter, who enrolls at Hogwarts School of Witchcraft and Wizardry. There, he makes friends, faces danger, and begins to fight dark forces.'),
+('B007', 'Dune', NULL, '1965', 'A space saga about the struggle for control of the planet Arrakis, source of a valuable resource—spice—that grants power and immortality. The story is full of political intrigue, philosophical reflection, and heroic trials.'),
+('B008', 'Flowers for Algernon', NULL, '1966', 'A novel about a mentally disabled man who undergoes an experimental treatment that dramatically increases his intelligence. But he soon faces the tragic consequences of his changes and inner isolation.'),
+('B009', 'The Master and Margarita', NULL, '1967', 'Mysticism and philosophy intertwine in this book, where the devil and his retinue arrive in Soviet Moscow, and the love of the Master and Margarita becomes the center of events exploring freedom, faith, and creativity.'),
+('B010', 'Crime and Punishment', NULL, '1866', 'A novel about a young student, Rodion Raskolnikov, who commits murder, convinced he is right, but faces moral torment and a search for redemption as he explores questions of guilt, conscience, and justice.');
+
+-- Обложки
+INSERT INTO Bookmaster.dbo.BookCover (Id, FileName, BookId) VALUES
+('COV001', 'https://covers.openlibrary.org/b/id/8173756-L.jpg', 'B001'),
+('COV002', 'https://covers.openlibrary.org/b/id/8093841-L.jpg', 'B001'),
+('COV003', 'incorrecturl', 'B002'),
+('COV004', 'https://covers.openlibrary.org/b/id/12638630-L.jpg', 'B004'),
+('COV005', 'https://covers.openlibrary.org/b/id/14656453-L.jpg', 'B005'),
+('COV006', 'https://covers.openlibrary.org/b/id/8267739-L.jpg', 'B006'),
+('COV007', 'https://covers.openlibrary.org/b/id/7885536-L.jpg', 'B007'),
+('COV008', 'https://covers.openlibrary.org/b/id/14962528-L.jpg', 'B008'),
+('COV009', 'https://covers.openlibrary.org/b/id/14494863-L.jpg', 'B009'),
+('COV0010', 'https://covers.openlibrary.org/b/id/14352226-L.jpg', 'B010');
+
+-- Связи книга-автор (AuthorBook)
+INSERT INTO Bookmaster.dbo.AuthorBook (AuthorsId, BooksId) VALUES
+('A001', 'B001'),
+('A002', 'B001'),
+('A003', 'B002'),
+('A004', 'B003'),
+('A005', 'B004'),
+('A006', 'B005'),
+('A007', 'B006'),
+('A008', 'B007'),
+('A009', 'B008'),
+('A010', 'B009'),
+('A011', 'B010');
+
+-- Связи книга-тематика (BookBookSubject)
+INSERT INTO Bookmaster.dbo.BookBookSubject (BookSubjectsId, BooksId) VALUES
+('S006', 'B001'),
+('S007', 'B001'),
+('S005', 'B001'),
+('S007', 'B002'),
+('S006', 'B004'),
+('S008', 'B004'),
+('S004', 'B005'),
+('S005', 'B005'),
+('S004', 'B006'),
+('S006', 'B006'),
+('S006', 'B007'),
+('S007', 'B007'),
+('S006', 'B008'),
+('S007', 'B008'),
+('S006', 'B009'),
+('S009', 'B009'),
+('S001', 'B010'),
+('S003', 'B010');
+
+-- Выдачи: открытые непросроченные/просроченные, закрытые вовремя/с опозданием
+INSERT INTO Bookmaster.dbo.Issue (Id, CustomerId, BookId, DateOfIssue, ReturnUntil, ReturnDate, RenewCount) VALUES
+('4f5b8d59-9f4b-4a76-a7d3-2b94e5a273f4', 'C1001', 'B001', '2025-11-01', '2025-11-22', '2025-11-10', 0),		-- закрыта вовремя
+('c2a1b2d3-4e6f-4d8e-9c1d-2f3c4e5d6b7f', 'C1001', 'B002', '2025-11-01', '2025-11-22', '2025-11-10', 0),		-- закрыта вовремя
+('8d7a6e5c-3f2e-4b1a-9d8e-1c2b3a4d5e6f', 'C1001', 'B003', '2025-11-01', '2025-11-29', '2025-11-30', 1),		-- закрыта с опозданием
+('a9d0b7c2-1f3e-4a9b-8f7c-4d3e2f1a5b6c', 'C1003', 'B006', '2025-11-05', '2025-11-26', '2025-11-12', 0),		-- закрыта вовремя
+('5e4f6a7b-8c9d-4e5f-1a2b-3c4d5e6f7a8b', 'C1004', 'B001', '2025-11-14', '2025-12-05', NULL, 0),				-- открыта, просрочена (reminder)
+('7f0e1d2c-3b4a-4f5e-6d7c-8b9a0b1c2d3e', 'C1004', 'B010', '2025-11-14', '2025-12-05', NULL, 0),				-- открыта, просрочена (reminder)
+('b12a3c4d-5e6f-4a7b-8c9d-1e2f3d4c5b6a', 'C1003', 'B003', '2025-12-01', '2025-12-22', NULL, 0),				-- открыта, ещё не просрочена
+('c9d8e7f6-5a4b-3c2d-1e0f-9a8b7c6d5e4f', 'C1001', 'B004', '2025-11-14', '2025-12-05', NULL, 0),				-- открыта, просрочена (reminder)
+('ada1b2c3-4d5e-6f7a-8b9c-0d1e2f3a4b5c', 'C1001', 'B005', '2025-12-01', '2025-12-22', NULL, 0);				-- открыта, ещё не просрочена

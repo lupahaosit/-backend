@@ -1,4 +1,4 @@
-﻿namespace BookmasterServer.Models.Interfaces
+﻿namespace BookmasterServer.Repository
 {
     public interface ICredentialRepository
     {

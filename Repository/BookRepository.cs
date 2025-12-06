@@ -1,5 +1,5 @@
-﻿using BookmasterServer.Data;
-using BookmasterServer.Filter;
+﻿using BookmasterServer.Database;
+using BookmasterServer.DTO.Filter;
 using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,7 +13,7 @@ namespace BookmasterServer.Repository
         public async Task<IQueryable<Book>> GetBooksByFilter(BookFilter bookFilter, int pageSize, int page)
         {
             var books = _bookmasterServerContext.Books.Include(book => book.Authors).Include(book => book.BookSubjects).AsQueryable();
-            
+
             if (!string.IsNullOrWhiteSpace(bookFilter.title))
                 books = books.Where(book => book.Title.Contains(bookFilter.title));
 
@@ -43,7 +43,7 @@ namespace BookmasterServer.Repository
         {
 
             var bookCovers = _bookmasterServerContext.BookCovers.AsQueryable();
-            
+
             bookCovers = bookCovers.Where(bookCover => bookCover.BookId == id);
 
             return bookCovers;

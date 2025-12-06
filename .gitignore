@@ -53,5 +53,3 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 /.vs
-/appsettings.json
-/Config/Secrets.cs

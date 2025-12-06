@@ -1,8 +1,7 @@
-using BookmasterServer.Data;
-using BookmasterServer.Filter;
+using BookmasterServer.Database;
+using BookmasterServer.DTO.Filter;
 using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 
 namespace BookmasterServer.Repository
 {
@@ -81,7 +80,7 @@ namespace BookmasterServer.Repository
             return issue;
         }
 
-        
+
         public async Task<Issue> UpdateIssue(Issue issue)
         {
             _bookmasterServerContext.Issues.Update(issue);

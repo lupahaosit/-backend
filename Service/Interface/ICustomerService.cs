@@ -12,5 +12,7 @@ namespace BookmasterServer.Service
         public Task<Customer?> CreateCustomer(CreateCustomerRequest createCustomerRequest);
 
         public Task<Customer> UpdateCustomer(string id, UpdateCustomerRequest updateCustomerRequest);
+
+        public void ValidateCustomerRequest(CustomerRequest customerRequest);
     }
 }

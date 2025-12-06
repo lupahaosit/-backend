@@ -1,5 +1,5 @@
-using BookmasterServer.Data;
-using BookmasterServer.Filter;
+using BookmasterServer.Database;
+using BookmasterServer.DTO.Filter;
 using BookmasterServer.Model;
 using Microsoft.EntityFrameworkCore;
 

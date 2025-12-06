@@ -1,11 +1,10 @@
-﻿using BookmasterServer.Controllers.Request;
-using System.IdentityModel.Tokens.Jwt;
+﻿using BookmasterServer.DTO.Request;
 using Microsoft.IdentityModel.Tokens;
-using BookmasterServer.Services;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace BookmasterServer.API.Persistence
+namespace BookmasterServer.Persistence
 {
     public class JWTTokenProvider : ITokenProvider
     {
@@ -15,7 +14,7 @@ namespace BookmasterServer.API.Persistence
         {
             _configuration = configuration;
         }
-        
+
         public string GenerateToken(LoginRequestDto loginRequestDto)
         {
             var jwtSettings = _configuration.GetSection("jwtSettings");
@@ -23,13 +22,13 @@ namespace BookmasterServer.API.Persistence
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var claims = new Claim[]
             {
-                new Claim(ClaimTypes.Name, loginRequestDto.username),
+                new(ClaimTypes.Name, loginRequestDto.username),
             };
             var token = new JwtSecurityToken(
                 issuer: jwtSettings["Issuer"],
                 audience: jwtSettings["Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddMinutes(60),
+                expires: DateTime.Now.AddMinutes(int.Parse(jwtSettings["ExpiresInMinutes"])),
                 signingCredentials: credentials
             );
             return new JwtSecurityTokenHandler().WriteToken(token);

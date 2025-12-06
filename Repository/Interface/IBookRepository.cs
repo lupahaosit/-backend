@@ -1,4 +1,4 @@
-﻿using BookmasterServer.Filter;
+﻿using BookmasterServer.DTO.Filter;
 using BookmasterServer.Model;
 
 namespace BookmasterServer.Repository
