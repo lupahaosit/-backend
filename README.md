@@ -22,15 +22,15 @@
 1. Скачать репозиторий
 2. В консоли выполнить команды из папки репозитория
 
-		docker build
-		docker up
+		docker-compose build
+		docker-compose  up
 
 #### BACKEND
 1. Скачать репозиторий
 2. В консоли выполнить команды из папки репозитория
 
-		docker build
-		docker up
+		docker-compose build
+		docker-compose up
 
 #### BROWSER
 1. Перейти по адресу фронта http://host.docker.internal:3000/
