@@ -23,7 +23,7 @@
 2. В консоли выполнить команды из папки репозитория
 
 		docker-compose build
-		docker-compose  up
+		docker-compose up
 
 #### BACKEND
 1. Скачать репозиторий
