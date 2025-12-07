@@ -3,19 +3,11 @@ using BookmasterServer.Model;
 namespace BookmasterServer.DTO.Response
 {
     [Serializable]
-    public sealed class BookHistoryItem
+    public sealed class BookHistoryItem(Issue issue)
     {
-        public readonly string customer;
-        public readonly string dateOfIssue;
-        public readonly string? returnDate;
-        public readonly bool isLate;
-
-        public BookHistoryItem(Issue issue)
-        {
-            customer = issue.Customer.Name;
-            dateOfIssue = issue.DateOfIssue.ToString("yyyy-MM-dd");
-            returnDate = issue.ReturnDate?.ToString("yyyy-MM-dd");
-            isLate = issue.ReturnDate != null && issue.ReturnDate > issue.ReturnUntil;
-        }
+        public readonly string customer = issue.Customer.Name;
+        public readonly string dateOfIssue = issue.DateOfIssue.ToString("yyyy-MM-dd");
+        public readonly string? returnDate = issue.ReturnDate?.ToString("yyyy-MM-dd");
+        public readonly bool isOverdue = issue.ReturnDate != null && issue.ReturnDate > issue.ReturnUntil;
     }
 }
